@@ -1,0 +1,250 @@
+@import './constants.css';
+
+#header-top {
+    display: flex;
+    justify-content: space-between;
+}
+
+#site-logo {
+    display: flex;
+}
+
+#site-logo img {
+    padding-right: 10px;
+}
+
+#header-upper {
+    width: 60%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#header-upper .region-header-upper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 300px;
+    margin: 10px 0 10px 0;
+}
+
+#header-upper .go_to_university {
+    padding: 14px 30px 14px 30px;
+    line-height: 0;
+    font-family: 'Roboto-Regular';
+    color: var(--theme-text-blue-color);
+    border: 2px solid;
+    margin-top: 36px;
+    margin-right: 15px;
+    min-width: 170px;
+}
+
+#header-upper .go_to_university:hover {
+    background: var(--theme-text-blue-color);
+    color: white;
+}
+
+#header-lower {
+    background-color: #f7f7f5;
+    width: 100%;
+}
+
+#header-lower .nav {
+    float: left;
+}
+
+#header-lower .attr-nav {
+    display: none;
+}
+
+#page-header .nav li {
+    margin-right: 0;
+    padding: 12px 40px 0 0;
+}
+
+#page-header .nav li a {
+    padding: 0;
+    font-family: Roboto;
+    font-size: 16px;
+    color: var(--theme-text-color);
+    height: 30px;
+}
+
+#page-header .nav #submenu li {
+    padding: 0;
+}
+
+#page-header .nav #submenu li a {
+    padding: 10px 15px 10px 15px;
+    height: 44px;
+}
+
+.collapse.in #page-header .nav li a {
+    padding-top: 0px;
+    padding-bottom: 26px;
+}
+
+.navbar-right{
+    margin-right: -5px!important;
+}
+
+.submenu-dropdown #submenu {
+    top: 0;
+    left: 100%;
+}
+
+#navbar-menu {
+    float: right;
+}
+
+#page-header .nav #submenu li {
+    margin-right: 0;
+}
+
+#header-lower .region {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#header-lower .navbar-toggle {
+    float: left;
+    margin-left: 10px;
+    margin-top: 0;
+}
+
+#header-lower .navbar-toggle.collapsed {
+    float: right;
+}
+
+#header-lower .nav li a:hover,
+#header-lower .nav li a:active,
+#header-lower .nav li:hover a {
+    color: var(--theme-green-color);
+    border-bottom: 3px solid var(--theme-green-color);
+}
+
+.navbar .dropdown-menu .active > a,
+.navbar.navbar-default .dropdown-menu .active > a,
+.navbar .dropdown-menu li > a:hover,
+.navbar.navbar-default .dropdown-menu li > a:hover,
+.navbar .dropdown-menu li > a:focus,
+.navbar.navbar-default .dropdown-menu li > a:focus {
+    color: #fff !important;
+    background-color: var(--theme-green-color);
+
+}
+#submenu li.active{
+     border-bottom: none!important;
+}
+
+#header-lower #submenu {
+    left: 0 !important;
+    background: #f7f7f5 !important;
+}
+
+#header-lower .nav #submenu li a {
+    color: var(--theme-text-color);
+    border-bottom: none;
+}
+
+#block-ucmh-theme-ucmhemail p {
+    font-family: Roboto;
+    font-size: 15px;
+    color: var(--theme-text-color);
+}
+
+#page-header .block-search {
+    width: 100%;
+}
+
+#page-header form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-height: 32px;
+    border: solid 1px #c1c1c1;
+}
+
+#page-header form .button,
+#page-header form input.form-search {
+    border: none;
+    background: none;
+}
+
+#page-header form input.form-search {
+    font-family: Roboto;
+    font-size: 16px;
+    color: var(--theme-text-color);
+    width: 260px; 
+    height: 28px;
+    margin-left: 8px;
+}
+
+#page-header form .button {
+    background: var(--search-img) no-repeat;
+    background-size: 20px;
+    width: 25px;
+    color: transparent;
+}
+
+#page-header {
+    padding-bottom: 143px;
+} 
+
+.navbar-collapse.collapse.in {
+    height: auto !important
+}
+
+#page-header .lang-dropdown-form {
+    margin-left: 20px;
+    border: none;
+}
+
+#page-header .lang-dropdown-form select {
+    width: 42px;
+    border: none;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding-left: 3px;
+    margin-bottom: 8px;
+}
+
+#page-header .lang-dropdown-form img {
+    width: 26px;
+    margin-bottom: 5px;
+}
+
+@media (max-width:960px){
+	
+	#header-top {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    #site-logo,
+    #site-logo img {
+        width: 100%;
+    }
+	
+}
+
+@media (max-width:490px){
+
+    #header-upper {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #header-upper .go_to_university {
+        margin-top: 10px;
+        margin-right: 0;
+    }
+	
+    #page-header form input.form-search {
+        width: unset; 
+    }
+    
+}

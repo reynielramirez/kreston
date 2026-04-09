@@ -1,0 +1,23 @@
+<!-- Block: Services -->
+
+{% if data %}
+
+<section class="about-hero">
+  <div class="container">
+      <h1 class="futura-bold">{{ data['network_title'] }}</h1>
+      <p class="tagline futura-light">{{ data['network_subtitle'] }}</p>
+      <div class="row align-items-center">
+          <div class="col-lg-6">
+              <p class="futura-book">{{ data['network_info']}}</p>
+          </div>
+          <div class="col-lg-6">
+              <img src="{{ file_url(data['network_img']) }}" alt="{{ data['network_title'] }}" class="img-fluid rounded" style="border: 3px solid white;">
+          </div>
+      </div>
+  </div>
+</section>
+
+{% endif %}
+
+
+

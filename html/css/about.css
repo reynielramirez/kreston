@@ -1,0 +1,164 @@
+/* Hero Nosotros */
+.about-hero {
+  background-color: var(--pantone-545);
+  padding: 100px 0;
+  text-align: center;
+}
+
+.about-hero h1 {
+  color: white;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.about-hero .tagline {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.about-hero p {
+  color: white;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Títulos de sección */
+.section-title {
+  color: var(--pantone-546);
+  font-weight: 700;
+  margin-bottom: 30px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.section-title:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 3px;
+  background-color: var(--pantone-313);
+}
+
+/* Tarjetas de valores */
+.value-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  height: 100%;
+  border-top: 4px solid var(--pantone-313);
+}
+
+.value-card i {
+  color: var(--pantone-313);
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.value-card h3 {
+  color: var(--pantone-546);
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.value-card p {
+  color: var(--pantone-546);
+  opacity: 0.8;
+}
+
+/* Elementos de promesa */
+.promise-item {
+  margin-bottom: 30px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.promise-icon {
+  color: var(--pantone-313);
+  font-size: 1.5rem;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.promise-text h4 {
+  color: var(--pantone-546);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.promise-text p {
+  color: var(--pantone-546);
+  opacity: 0.8;
+}
+
+/* Bloque de manifiesto */
+.manifesto-block {
+  background-color: var(--pantone-546);
+  color: white;
+  padding: 60px 40px;
+  border-radius: 8px;
+  margin: 60px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.manifesto-block:before {
+  content: '"';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 5rem;
+  font-family: Georgia, serif;
+  color: rgba(255, 255, 255, 0.1);
+  line-height: 1;
+}
+
+.manifesto-text {
+  font-size: 1.5rem;
+  font-style: italic;
+  position: relative;
+  font-weight: 300;
+}
+
+.manifesto-author {
+  text-align: right;
+  font-weight: 700;
+  margin-top: 20px;
+  text-transform: uppercase;
+}
+
+/* Sección local */
+.local-section {
+  background-color: var(--pantone-545);
+  padding: 60px 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 60px 20px;
+  }
+
+  .manifesto-block {
+    padding: 40px 20px;
+  }
+
+  .manifesto-text {
+    font-size: 1.2rem;
+  }
+
+  .promise-item {
+    flex-direction: column;
+  }
+
+  .promise-icon {
+    margin-bottom: 10px;
+  }
+}

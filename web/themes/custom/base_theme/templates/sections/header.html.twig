@@ -1,0 +1,28 @@
+<section id="page-header">
+
+    <nav class="navbar navbar-default navbar-fixed">
+
+        <div id="header-top" class="main-container">
+            <div id="site-logo">
+                {% if page.logo %}
+                    {{ page.logo }}
+                {% endif %}    
+            </div>
+            <div id="header-upper">
+                {% if page.header_upper %}
+                    {{ page.header_upper }}
+                {% endif %}
+             </div>
+        </div>
+        
+        <div id="header-lower">
+            <div class="main-container"> 
+                {% if page.header_lower %}
+                    {{ page.header_lower }}
+                {% endif %}
+            </div>
+        </div>
+
+    </nav>
+        
+</section>

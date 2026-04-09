@@ -1,0 +1,10 @@
+<?php
+
+function base_theme_preprocess_page(&$variables) {
+
+    $path = \Drupal::request()->getPathInfo(); 
+    $path = explode('/', trim(str_replace('en/','', $path), '/'));
+
+    $variables['test1'] = "Test 1";
+    $variables['test2'] = "Test 2";
+}

@@ -1,0 +1,191 @@
+/* Estilos para la sección de testimonios */
+.testimonials-section {
+  padding: 100px 0;
+  background-color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.testimonial-header h2 {
+  color: var(--pantone-546);
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+}
+
+.testimonial-header h2:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 80px;
+  height: 3px;
+  background-color: var(--pantone-313);
+  transform: translateX(-50%);
+}
+
+.testimonial-header p {
+  color: var(--pantone-546);
+  max-width: 700px;
+  margin: 20px auto 0;
+  opacity: 0.8;
+}
+
+/* Carrusel full-width con contenido centrado */
+.testimonial-carousel-container {
+  width: 100%;
+  position: relative;
+}
+
+.testimonial-carousel {
+  padding: 40px 0;
+}
+
+.testimonial-item {
+  display: flex;
+  justify-content: center;
+  padding: 0 15px;
+}
+
+.testimonial-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 50px 40px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  border-top: 5px solid var(--pantone-313);
+  position: relative;
+  max-width: 800px;
+  width: 100%;
+}
+
+.testimonial-quote {
+  font-size: 60px;
+  color: var(--pantone-545);
+  line-height: 1;
+  margin-bottom: 20px;
+  opacity: 0.7;
+  position: absolute;
+  top: 20px;
+  left: 40px;
+}
+
+.testimonial-text {
+  font-size: 1.2rem;
+  color: var(--pantone-546);
+  margin-bottom: 30px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.author-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid var(--pantone-313);
+}
+
+.author-info h4 {
+  color: var(--pantone-546);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.author-info p {
+  color: var(--pantone-313);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.testimonial-rating {
+  color: var(--pantone-152);
+  margin: 20px 0;
+  font-size: 1.3rem;
+}
+
+/* Controles del carrusel personalizados con Bootstrap Icons */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 50px;
+  height: 50px;
+  background-color: var(--pantone-313);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-control-prev {
+  left: 20px;
+}
+
+.carousel-control-next {
+  right: 20px;
+}
+
+.testimonial-carousel-control-prev-icon,
+.testimonial-carousel-control-next-icon {
+  background-image: none;
+  width: auto;
+  height: auto;
+  color: white;
+  font-size: 1.5rem;
+}
+
+/* Indicadores */
+.carousel-indicators {
+  bottom: -50px;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--pantone-545);
+  border: none;
+  margin: 0 8px;
+}
+
+.carousel-indicators .active {
+  background-color: var(--pantone-313);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .testimonials-section {
+    padding: 70px 0;
+  }
+
+  .testimonial-card {
+    padding: 40px 30px;
+  }
+
+  .testimonial-text {
+    font-size: 1rem;
+  }
+
+  .carousel-control-prev {
+    left: 10px;
+  }
+
+  .carousel-control-next {
+    right: 10px;
+  }
+}

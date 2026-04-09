@@ -1,0 +1,162 @@
+<?php
+/**
+ * @file
+ * Extra Functions for kreston theme.
+ */
+use Drupal\file\Entity\File;
+
+/**
+ * Sanitise input urls.
+ */
+function santise_val_url($url) {
+	if ($url != '') {
+		// Sanitise (remove all illegal characters) from url.
+		$url = filter_var($url, FILTER_SANITIZE_URL);
+
+		// Validate url.
+		if (filter_var($url, FILTER_VALIDATE_URL) == TRUE) {
+			$url = $url;
+		} else {
+			$url = '#';
+		}
+		return $url;
+	}
+}
+
+/**
+ * Helper function to get site logo with fallbacks.
+ */
+function kreston_get_site_logo() {
+  $service = Drupal::getContainer()->get('base_structure_service');
+  return \Drupal::service('file_url_generator')->generateAbsoluteString($service->getConfigURL("site_logo"));
+}
+
+function kreston_preprocess_html(&$variables) {
+	$variables['base_path'] = base_path();
+	$variables['kreston_path'] = \Drupal::service('extension.list.theme')->getPath('kreston');
+	$variables['font_src'] = theme_get_setting('font_src', 'kreston');
+	$variables['styling'] = theme_get_setting('styling', 'kreston');
+	$variables['styling_code'] = theme_get_setting('styling_code', 'kreston');
+	$variables['slider_show'] = theme_get_setting('slider_show', 'kreston');
+	$variables['slider_speed'] = theme_get_setting('slider_speed', 'kreston');
+
+	// Obtener el logo del sitio usando la función helper
+	$variables['site_logo'] = kreston_get_site_logo();
+}
+function kreston_preprocess_page(array &$variables) {
+	// theme path
+	$variables['page_kreston_path'] = \Drupal::service('extension.list.theme')->getPath('kreston');
+
+	// Obtener el logo del sitio usando la función helper
+	$variables['site_logo'] = kreston_get_site_logo();
+
+	// Layout
+	$variables['container_width'] = theme_get_setting('container_width', 'kreston');
+	$variables['header_width'] = theme_get_setting('header_width', 'kreston');
+	$variables['main_width'] = theme_get_setting('main_width', 'kreston');
+	$variables['footer_width'] = theme_get_setting('footer_width', 'kreston');
+
+	// homepage slider
+	$variables['slider_show'] = theme_get_setting('slider_show', 'kreston');
+	$variables['slider_code'] = theme_get_setting('slider_code', 'kreston');
+	$variables['slider_image'] = theme_get_setting('slider_image', 'kreston');
+	$slider_image_id = theme_get_setting('slider_image', 'kreston');
+	if(!empty($slider_image_id)) {
+		$slider_image_file = File::load($slider_image_id[0]);
+		$slider_image_file->setPermanent();
+		$slider_image_file->save();
+		$slider_image_file_usage = \Drupal::service('file.usage');
+		$slider_image_file_usage->add($slider_image_file, 'kreston', 'theme', $slider_image_id[0]);
+	};
+	if(!empty($slider_image_file)) {
+    $imageuri = $slider_image_file->getFileUri();
+    $variables['slider_image_path'] = \Drupal::service('file_url_generator')->generateAbsoluteString($imageuri);
+	};
+
+	// Header
+	$variables['header_page_content_position'] = theme_get_setting('header_page_content_position', 'kreston');
+
+	// Sidebar
+	$variables['front_sidebar'] = theme_get_setting('front_sidebar', 'kreston');
+	$variables['sidebar_width_default'] = theme_get_setting('sidebar_width_default', 'kreston');
+	$variables['sidebar_width_left'] = theme_get_setting('sidebar_width_left', 'kreston');
+	$variables['sidebar_width_right'] = theme_get_setting('sidebar_width_right', 'kreston');
+
+	// Footer
+	$variables['copyright_text'] = theme_get_setting('copyright_text', 'kreston');
+
+	// content
+	$variables['rtl'] = theme_get_setting('rtl', 'kreston');
+
+	// Social
+	$variables['social_icons_show'] = theme_get_setting('social_icons_show', 'kreston');
+	$variables['facebook_url'] = santise_val_url(theme_get_setting('facebook_url', 'kreston'));
+	$variables['twitter_url'] = santise_val_url(theme_get_setting('twitter_url', 'kreston'));
+	$variables['instagram_url'] = santise_val_url(theme_get_setting('instagram_url', 'kreston'));
+	$variables['linkedin_url'] = santise_val_url(theme_get_setting('linkedin_url', 'kreston'));
+	$variables['youtube_url'] = santise_val_url(theme_get_setting('youtube_url', 'kreston'));
+	$variables['vimeo_url'] = santise_val_url(theme_get_setting('vimeo_url', 'kreston'));
+  	$variables['telegram_url'] = santise_val_url(theme_get_setting('telegram_url', 'kreston'));
+  	$variables['whatsapp_url'] = santise_val_url(theme_get_setting('whatsapp_url', 'kreston'));
+  	$variables['github_url'] = santise_val_url(theme_get_setting('github_url', 'kreston'));
+	$variables['vk_url'] = santise_val_url(theme_get_setting('vk_url', 'kreston'));
+
+	// Typography
+	$variables['body_font_size'] = theme_get_setting('body_font_size', 'kreston');
+
+	// Element -> Header menu
+	$variables['main_menu_default'] = theme_get_setting('main_menu_default', 'kreston');
+	$variables['main_menu_top_size'] = theme_get_setting('main_menu_top_size', 'kreston');
+	$variables['main_menu_top_weight'] = theme_get_setting('main_menu_top_weight', 'kreston');
+	$variables['main_menu_top_transform'] = theme_get_setting('main_menu_top_transform', 'kreston');
+	$variables['main_menu_sub_size'] = theme_get_setting('main_menu_sub_size', 'kreston');
+	$variables['main_menu_sub_weight'] = theme_get_setting('main_menu_sub_weight', 'kreston');
+	$variables['main_menu_sub_transform'] = theme_get_setting('main_menu_sub_transform', 'kreston');
+
+	// Element -> Page title
+	$variables['page_title_default'] = theme_get_setting('page_title_default', 'kreston');
+	$variables['page_title_size'] = theme_get_setting('page_title_size', 'kreston');
+	$variables['page_title_transform'] = theme_get_setting('page_title_transform', 'kreston');
+
+	// Components -> Font icons
+	$variables['fontawesome_four'] = theme_get_setting('fontawesome_four', 'kreston');
+	$variables['fontawesome_five'] = theme_get_setting('fontawesome_five', 'kreston');
+	$variables['bootstrapicons'] = theme_get_setting('bootstrapicons', 'kreston');
+
+	// Components -> scroll to top
+	$variables['scrolltotop_on'] = theme_get_setting('scrolltotop_on', 'kreston');
+
+	// Comment
+	$variables['highlight_author_comment'] = theme_get_setting('highlight_author_comment', 'kreston');
+}
+/**
+ * Node preprocess.
+ */
+function kreston_preprocess_node(array &$variables) {
+	$variables['node_author_pic'] = theme_get_setting('node_author_pic', 'kreston');
+	$variables['node_tags'] = theme_get_setting('node_tags', 'kreston');
+}
+
+/**
+ * Comment preprocess.
+ */
+function kreston_preprocess_comment(array &$variables) {
+	$variables['comment_user_pic'] = theme_get_setting('comment_user_pic', 'kreston');
+}
+
+/**
+ * Menu preprocess to add site logo.
+ */
+function kreston_preprocess_menu(&$variables) {
+	// Obtener el logo del sitio usando la función helper
+	$variables['site_logo'] = kreston_get_site_logo();
+}
+
+/**
+ * Main menu preprocess to add site logo.
+ */
+function kreston_preprocess_menu__main(&$variables) {
+	// Obtener el logo del sitio usando la función helper
+	$variables['site_logo'] = kreston_get_site_logo();
+
+}

@@ -1,0 +1,47 @@
+<!-- Block: Testimonials -->
+
+{% if data %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title futura-bold">{{ 'Testimonials'|t }}</h2>
+  </div>
+  <div id='testimonials-block' class="front-block views-element-container block">
+    <div class="container">
+      <div data-aos="fade-right">
+        <div class="block-content">
+          <div class="field field--name-body field--type-text-with-summary field--label-hidden field-item">
+            <div id="testimonials-slider" class="services owl-carousel owl-theme owl-loaded owl-drag">
+
+              <!-- Testimonials -->
+              {% for item in data %}
+
+              <div class="box-item">
+                <div class="testimonial-header"
+                  style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                  <img src="{{ file_url(item.get('field_image').entity.uri.value) }}"
+                    alt="{{ item.get('field_image').alt }}"
+                    style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;" />
+                    <div>
+                      <h4 style="margin: 0;"> {{ item.get('field_name').value }} </h4>
+                      {% if item.get('field_position') is not empty %}
+                      {# <h4>{{ item.get('field_position').value }}<h4/> #}
+                        {% for term in item.get('field_position') %}
+                          <h5 class="fst-italic">{{ term.entity.name.value }}</h5>
+                        {% endfor %}
+                      {% endif %}
+                    </div>
+                </div>
+                <hr>
+                <span class="text-small">{{ item.get('field_date').value }}</span>
+                <p class="summary fst-italic"> {{ item.get('field_summary').value }} </p>
+              </div>
+
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

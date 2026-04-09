@@ -1,0 +1,228 @@
+/* Sección de Productos */
+.products-section {
+  padding: 80px 0;
+  background-color: #f8f9fa;
+}
+
+.section-title {
+  color: var(--pantone-546);
+  font-weight: 700;
+  margin-bottom: 50px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.product-card {
+  position: relative;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+  background-color: white;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.1);
+}
+
+.product-img {
+  height: 250px;
+  object-fit: cover;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.product-body {
+  padding: 25px;
+}
+
+.product-title {
+  color: var(--pantone-546);
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.product-description {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.product-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pantone-313);
+  margin-bottom: 20px;
+}
+
+.product-btn {
+  background-color: var(--pantone-152);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.product-btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--pantone-106);
+  color: white;
+  text-decoration: none;
+}
+
+.product-btn i {
+  transition: transform 0.3s ease;
+  font-size: 0.8rem;
+}
+
+.product-btn:hover i {
+  transform: translateX(3px);
+}
+
+.product-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: var(--pantone-152);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  z-index: 1;
+}
+
+/* Responsive */
+/* Pantallas pequeñas (móviles, hasta 576px) */
+@media (max-width: 575.98px) {
+  .product-body {
+    padding: 25px 25px 25px 45px;
+  }
+  .products-section {
+    padding: 50px 0;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .product-body {
+    padding: 25px 25px 25px 45px;
+  }
+  .products-section {
+    padding: 50px 0;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+}
+
+/* Estilos para los controles de navegación de Owl Carousel */
+.owl-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  pointer-events: none;
+}
+
+.owl-prev,
+.owl-next {
+  position: absolute;
+  background: var(--pantone-152) !important;
+  color: white !important;
+  width: 45px;
+  height: 45px;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px !important;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+.owl-prev {
+  left: -60px;
+}
+
+.owl-next {
+  right: -35px;
+}
+
+.owl-prev:hover,
+.owl-next:hover {
+  background: var(--pantone-152) !important;
+  transform: scale(1.1);
+}
+
+.owl-prev i,
+.owl-next i {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Estilos para los dots de navegación */
+.owl-dots {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.owl-dot {
+  display: inline-block;
+  margin: 0 5px;
+}
+
+.owl-dot span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pantone-152);
+  transition: background-color 0.3s ease;
+}
+
+.owl-dot.active span {
+  background: var(--pantone-152);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .owl-prev {
+    left: -15px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .owl-next {
+    right: -15px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .owl-prev i,
+  .owl-next i {
+    font-size: 20px !important;
+  }
+}

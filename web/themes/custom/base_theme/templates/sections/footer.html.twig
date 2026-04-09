@@ -1,0 +1,73 @@
+{% if language=="es" %}
+      {% set arriba="Ir arriba" %}
+      {% set buscar="Buscar..." %}
+{% else %}
+      {% set arriba="Go up" %}
+      {% set buscar="Search..." %}
+{% endif %}
+
+<footer class="mea-footer-section" style="margin-bottom: -10px;">
+    
+	<div id="footer-lower" class="footer-widget-container">
+		<div class="footer-lower-sections">
+
+			<div class="footer-lower-content">
+				<section class="footer-lower-left">
+					{% if page.footer_left %}
+						{{ page.footer_left }}
+					{% endif %}
+				</section>
+				<section class="footer-lower-right">
+					{% if page.footer_right %}
+						{{ page.footer_right }}
+					{% endif %}
+				</section>
+			</div>
+
+			<div class="footer-ballet-point"></div>
+
+			<visitor class="footer-visitor-section">
+				{% if page.visitor %}
+					<div class="row">
+						<!-- Visitor -->
+						<div class="col-md-12 text-center">
+							{{ page.visitor }}
+						</div>
+					</div>
+				{% endif %}
+			</visitor>
+
+			<geovisite class="footer-visitor-section">
+				{% if page.geovisite %}
+					<div class="row">
+						<!-- Geovisite -->
+						<div class="col-md-12 text-center">
+							{{ page.geovisite }}
+						</div>
+					</div>
+				{% endif %}
+			</geovisite>
+
+			<copyright class="footer-copyright-section">
+				{% if page.copyright %}
+					<div class="row">
+						<!-- Copuyright -->
+						<div class="col-md-12 text-center">
+							{{ page.copyright }}
+						</div>
+					</div>
+				{% endif %}
+			</copyright>
+
+		</div>    
+	</div>
+    
+    <span id="footer-bottom"></span>
+    
+</footer>
+
+<a href="#carrusel" class="back-to-top" title="{{ arriba }}">
+    <div class="ripple-container"></div>
+    <i class="fa fa-angle-up">
+    </i>
+</a>

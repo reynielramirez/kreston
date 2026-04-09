@@ -1,0 +1,45 @@
+{% if data %}
+<div class="contact-map-block">
+  <h2>{{ title }}</h2>
+  
+  <div class="contact-map-container">
+    <div class="map-section">
+      {% if data.addressMap %}
+        <iframe 
+          src="{{ data.addressMap }}" 
+          width="100%" 
+          height="300" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      {% else %}
+        <p>{{ 'Map not configured'|t }}</p>
+      {% endif %}
+    </div>
+
+    <div class="contact-info">
+      {% if address %}
+        <div class="contact-item">
+          <h3>{{ 'Address'|t }}</h3>
+          <p>{{ data.address }}</p>
+        </div>
+      {% endif %}
+
+      {% if phone %}
+        <div class="contact-item">
+          <h3>{{ 'Phone'|t }}</h3>
+          <p><a href="tel:{{ data.phone }}">{{ data.phone }}</a></p>
+        </div>
+      {% endif %}
+
+      {% if email %}
+        <div class="contact-item">
+          <h3>{{ 'Email'|t }}</h3>
+          <p><a href="mailto:{{ data.email }}">{{ data.email }}</a></p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}

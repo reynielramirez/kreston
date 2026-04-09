@@ -1,0 +1,28 @@
+name: Base Theme
+description: 'Base Theme of Site'
+type: theme
+base theme: classy
+package: Drupal
+core_version_requirement: ^9 || ^10 || ^11
+
+libraries:
+  - base_theme/global-styling
+
+regions:
+  logo: 'Site Logo'
+  header_upper: 'Header Upper'
+  header_lower: 'Header Lower'
+  slideshow: 'Slideshow'
+  highlighted: 'Highlighted'
+  home_content: 'Home Content'
+  page_content: 'Page Content'
+  content: 'Content'
+  footer_left: 'Footer Left'
+  footer_right: 'Footer Right'
+  visitor: 'Visitor'
+  copyright: 'Copyright'
+  hiddens: 'Hiddens Blocks'
+  
+version: '1.0.0'
+project: 'base_theme'
+datestamp: 1723518639

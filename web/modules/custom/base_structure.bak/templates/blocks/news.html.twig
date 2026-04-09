@@ -1,0 +1,92 @@
+<!-- Block: News -->
+
+{% if data %}
+<section class="py-5" style="background-color: #f8f9fa;">
+  <div class="container">
+    <h2 class="section-title futura-bold">{{ 'Our blog'|t }}</h2>
+  </div>
+<div id='news-block' class="front-block block" data-aos="fade-right">
+
+  <div class="container">
+    <div class="block-content">
+
+      <div class="row">
+
+        <div id="news-slider" class="owl-carousel owl-theme owl-loaded owl-drag">
+          <!-- News -->
+          {% for item in data %}
+
+          {% set link = url('entity.node.canonical', {'node': item.id}) %}
+
+          <div class="news-card">
+            <!-- News Image -->
+            <div class="news-image">
+              {% if item.get('field_image').entity %}
+              <img src="{{ file_url(item.get('field_image').entity.uri.value) }}" alt="{{ item.get('title').value }}"
+                class="news-img" loading="lazy">
+              {% endif %}
+
+              <!-- Date Badge -->
+              {% if item.get('field_date').value %}
+              <div class="news-date">
+                <span class="date-badge">
+                  <i class="bi bi-calendar3"></i>
+                  {{ item.get('field_date').value|date('M d, Y') }}
+                </span>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- News Content -->
+            <div class="news-content">
+              <h3 class="news-title">
+                <a href="{{ link }}">{{ item.get('title').value }}</a>
+              </h3>
+
+              {% if item.get('field_summary').value %}
+              <p class="news-summary">{{ item.get('field_summary').value|length > 150 ?
+                item.get('field_summary').value|slice(0, 150) ~ '...' : item.get('field_summary').value }}</p>
+              {% endif %}
+
+              <!-- News Meta -->
+              <div class="news-meta">
+                {% if item.get('field_date').value %}
+                <div class="meta-item">
+                  <i class="bi bi-clock"></i>
+                  <span>{{ item.get('field_date').value|date('F d, Y') }}</span>
+                </div>
+                {% endif %}
+
+                {% if item.get('field_font').value %}
+                <div class="meta-item">
+                  <i class="bi bi-tag"></i>
+                  <span>{{ item.get('field_font').value }}</span>
+                </div>
+                {% endif %}
+              </div>
+
+              <!-- Read More Button -->
+              <div class="news-actions">
+                <a href="{{ link }}" class="read-more-badge">
+                  {{ 'Read more'|t }}
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        {% endfor %}
+
+      </div>
+    </div>
+              <div class="link">
+                <a href="/blog" class="read-more-badge float-end">
+                  {{ 'Read more'|t }}
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+  </div>
+</div>
+</div>
+</section>
+{% endif %}

@@ -1,0 +1,79 @@
+<!-- Página Detalle de serviceo -->
+<section class="service-detail-section py-5">
+  <div class="container">
+    <div class="row">
+      <!-- Galería de imágenes -->
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="service-main-image">
+          <div class="position-relative">
+            <img src="{{ file_url(node.get('field_image').entity.uri.value) }}" class="img-fluid rounded"
+              alt="{{ node.get('field_image').alt }}">
+          </div>
+        </div>
+      </div>
+
+      <!-- Información del serviceo -->
+      <div class="col-lg-6">
+        <div class="service-info">
+          <h1 class="service-title mb-3">{{ node.get('title').value }}</h1>
+
+          <p class="service-description">
+            {{ node.get('field_summary').value }}
+          </p>
+
+          <!-- Descripción extendida -->
+          {% if node.get('field_description').value %}
+          <div class="row">
+            <div class="col-12">
+              <h4 class="mb-3">{{ 'Detalles completos'|t }}</h4>
+              <div class="service-full-description">
+                {{ node.get('field_description').value|raw }}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+    <!-- Galería Grid Responsive -->
+    {% if node.field_gallery is defined and node.field_gallery|length > 0 %}
+    <div class="row mt-5">
+      <div class="col-12">
+        <h4 class="mb-4">{{ 'Galería de imágenes'|t }}</h4>
+        <div class="row g-4">
+          {% for item in node.field_gallery %}
+            {% if item.entity.uri.value %}
+              <div class="col-md-4 col-sm-6 col-12">
+                <div class="gallery-card">
+                  <img src="{{ file_url(item.entity.uri.value) }}" 
+                      alt="{{ item.alt|default('Imagen del servicio') }}" 
+                      class="img-fluid rounded w-100 gallery-thumb"
+                      data-full="{{ file_url(item.entity.uri.value) }}"
+                      style="height: 250px; object-fit: cover; cursor: pointer;"
+                      loading="lazy">
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal HTML -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-fullscreen modal-dialog-centered">
+        <div class="modal-content bg-dark">
+          <div class="modal-header border-0">
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body d-flex align-items-center justify-content-center p-0">
+            <img id="modalImage" src="" alt="" class="img-fluid" style="max-height: 90vh; object-fit: contain;">
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{{ attach_library('kreston/gallery-modal') }}

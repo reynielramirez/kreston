@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalles del Producto - Client is the King</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css"
+    />
+    <style>
+      :root {
+        /* Colores primarios */
+        --pantone-546: #1d3e4c;
+        --pantone-313: #0085ad;
+        --pantone-545: #b7d9e1;
+        /* Colores secundarios */
+        --pantone-152: #ff8f1c;
+        --pantone-106: #ffd100;
+        --pantone-347: #00b140;
+        --pantone-2725: #5e6baf;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        padding-top: 0;
+        color: var(--pantone-546);
+      }
+
+      /* Header */
+      .navbar {
+        background-color: var(--pantone-546);
+        padding: 15px 0;
+      }
+
+      .navbar-brand,
+      .nav-link {
+        color: white !important;
+      }
+
+      .nav-link:hover {
+        color: var(--pantone-545) !important;
+      }
+    </style>
+    <!-- Google Fonts - Montserrat -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/product-details.css" />
+  </head>
+  <body>
+    <!-- Sección de Detalles del Producto -->
+    <section class="product-detail-section">
+      <div class="container">
+        <div class="row">
+          <!-- Galería de imágenes -->
+          <div class="col-lg-6">
+            <div class="product-main-image">
+              <img
+                src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                alt="Solución Empresarial Premium"
+              />
+            </div>
+          </div>
+
+          <!-- Información del producto -->
+          <div class="col-lg-6">
+            <div class="product-info">
+              <h1 class="product-title">Solución Empresarial Premium</h1>
+
+              <div class="d-flex align-items-center">
+                <span class="product-price">$349/mes</span>
+              </div>
+
+              <p class="product-description">
+                Nuestra Solución Empresarial Premium es el paquete definitivo
+                para optimizar todos los procesos de tu empresa. Con tecnología
+                de punta y soporte 24/7, te ofrecemos las herramientas
+                necesarias para llevar tu negocio al siguiente nivel.
+              </p>
+
+              <div class="product-features">
+                <h5 class="fw-bold mb-3">Características principales:</h5>
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="bi bi-check-circle"></i> Plataforma todo-en-uno
+                    para gestión empresarial
+                  </li>
+                  <li>
+                    <i class="bi bi-check-circle"></i> Integración con tus
+                    sistemas existentes
+                  </li>
+                  <li>
+                    <i class="bi bi-check-circle"></i> Soporte técnico
+                    prioritario 24/7
+                  </li>
+                  <li>
+                    <i class="bi bi-check-circle"></i> Actualizaciones
+                    automáticas y seguridad avanzada
+                  </li>
+                  <li>
+                    <i class="bi bi-check-circle"></i> Capacitación para tu
+                    equipo incluida
+                  </li>
+                </ul>
+              </div>              
+        </div>
+
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Cambiar imagen principal al hacer clic en miniaturas
+      document.querySelectorAll(".product-thumbnail").forEach((thumb) => {
+        thumb.addEventListener("click", function () {
+          // Remover clase active de todas las miniaturas
+          document.querySelectorAll(".product-thumbnail").forEach((img) => {
+            img.classList.remove("active");
+          });
+
+          // Añadir clase active a la miniatura clickeada
+          this.classList.add("active");
+
+          // Cambiar imagen principal
+          const mainImg = document.querySelector(".product-main-image img");
+          const thumbSrc = this.querySelector("img").src;
+          mainImg.src = thumbSrc.replace("200", "800");
+          mainImg.alt = this.querySelector("img").alt;
+        });
+      });
+
+      // Selector de cantidad
+      document
+        .getElementById("increase-qty")
+        .addEventListener("click", function () {
+          const qtyInput = document.getElementById("product-qty");
+          qtyInput.value = parseInt(qtyInput.value) + 1;
+        });
+
+      document
+        .getElementById("decrease-qty")
+        .addEventListener("click", function () {
+          const qtyInput = document.getElementById("product-qty");
+          if (parseInt(qtyInput.value) > 1) {
+            qtyInput.value = parseInt(qtyInput.value) - 1;
+          }
+        });
+    </script>
+  </body>
+</html>

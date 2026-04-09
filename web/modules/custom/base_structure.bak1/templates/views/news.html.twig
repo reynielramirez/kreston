@@ -1,0 +1,111 @@
+<!-- View: News -->
+
+{% if data %}
+
+<div id='news-view' data-aos="fade-right">
+
+  <!-- Banner Section -->
+  <section class="hero-banner position-relative">
+    {% if data.banner %}
+    <div class="banner-background">
+      <img src="{{ file_url(data.banner) }}" alt="{{ 'Banner'|t }}" class="w-100 h-100 object-fit-cover">
+    </div>
+    {% endif %}
+
+    <!-- Overlay for better text readability -->
+    <div class="banner-overlay position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+  </section>
+
+  {% if data.items %}
+  <!-- News Section -->
+  <section class="news-section py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h2 class="section-title text-center mb-5">{{ 'Our blog'|t }}</h2>
+          <p class="section-subtitle text-center mb-5">{{ 'Discover our latest articles, tips and industry insights'|t
+            }}</p>
+        </div>
+      </div>
+
+      <!-- News Grid -->
+      {% if data.items %}
+      <div class="news-grid">
+        {% for item in data.items %}
+        {% set link = url('entity.node.canonical', {'node': item.id}) %}
+
+        <article class="news-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+          <div class="news-card-inner">
+            <!-- News Image -->
+            <div class="news-image">
+              {% if item.get('field_image').entity %}
+              <img src="{{ file_url(item.get('field_image').entity.uri.value) }}" alt="{{ item.get('title').value }}"
+                class="news-img" loading="lazy">
+              {% endif %}
+
+              <!-- Date Badge -->
+              {% if item.get('field_date').value %}
+              <div class="news-date">
+                <span class="date-badge">
+                  <i class="bi bi-calendar3"></i>
+                  {{ item.get('field_date').value|date('M d, Y') }}
+                </span>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- News Content -->
+            <div class="news-content">
+              <h3 class="news-title">
+                <a href="{{ link }}">{{ item.get('title').value }}</a>
+              </h3>
+
+              {% if item.get('field_summary').value %}
+              <p class="news-summary">{{ item.get('field_summary').value|length > 150 ?
+                item.get('field_summary').value|slice(0, 150) ~ '...' : item.get('field_summary').value }}</p>
+              {% endif %}
+
+              <!-- News Meta -->
+              <div class="news-meta">
+                {% if item.get('field_date').value %}
+                <div class="meta-item">
+                  <i class="bi bi-clock"></i>
+                  <span>{{ item.get('field_date').value|date('F d, Y') }}</span>
+                </div>
+                {% endif %}
+
+                {% if item.get('field_font').value %}
+                <div class="meta-item">
+                  <i class="bi bi-tag"></i>
+                  <span>{{ item.get('field_font').value }}</span>
+                </div>
+                {% endif %}
+              </div>
+
+              <!-- Read More Button -->
+              <div class="news-actions d-flex justify-content-lg-start justify-content-center">
+                <a href="{{ link }}" class="read-more-badge">
+                  {{ 'Read more'|t }}
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <!-- Pagination -->
+      {% if pager %}
+      <div class="pagination-wrapper mt-5">
+        <nav aria-label="{{ 'News pagination'|t }}">
+          {{ pager }}
+        </nav>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+
+{% endif %}

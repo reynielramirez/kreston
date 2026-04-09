@@ -1,0 +1,20 @@
+<footer class="site-footer footer">
+
+  {% if page.footer_one or page.footer_two or page.footer_three or page.footer_four %}
+  {{page.footer_one}}
+  {{page.footer_two}}
+  {{page.footer_three}}
+  {{page.footer_four}}
+  {% endif %}
+  {% if page.footer_bottom_left or page.footer_bottom_right %}
+  {% include '@thex/template-parts/footer/footer-bottom-blocks.html.twig' %}
+  {% endif %}
+  <footer class="footer-bottom footer">
+    <div class="footer-bottom-container">
+      {{ page.copyright }}
+    </div><!-- /footer-bottom-container -->
+  </footer><!-- /footer-bottom -->
+</footer>
+{% if scrolltotop_on %}
+<div id="scrolltop" class="scrolltop"><i class="icon-arrow-up"></i></div>
+{% endif %}

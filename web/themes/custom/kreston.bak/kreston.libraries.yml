@@ -1,0 +1,193 @@
+global-styling:
+  version: VERSION
+  css:
+    theme:
+      css/style.css: {}
+  # js:
+  #   js/kreston.js: {}
+  dependencies:
+    - kreston/bootstrap-library
+  #   - kreston/aos-library
+  #   - kreston/owl-carousel-library
+  #   - kreston/fontawesome-library
+
+# Google Fonts from local
+# googlefontslocal:
+#   css:
+#     base:
+#       css/fonts.css: {}
+
+# Theme settings page
+# theme-settings:
+#   version: VERSION
+#   css:
+#     theme:
+#       css/theme-settings.css: {}
+
+# Slider
+# slider:
+#   version: 2.1.2
+#   js:
+#     js/slider.js: {}
+#   dependencies:
+#     - core/jquery
+#     - kreston/morphist-library
+
+# Library: jquery
+# -----------------------------------------------------------
+
+jquery-library:
+  version: VERSION
+  js:
+     /libraries/jquery/js/jquery.min.js: {}
+     /libraries/jquery/js/jquery.mousewheel.min.js: {}
+
+# AOS
+# aos-library:
+#   version: 2.3.1
+#   css:
+#     component:
+#       lib/aos-v2.3.1/dist/aos.css: {}
+#   js:
+#     lib/aos-v2.3.1/dist/aos.js: {}
+#   dependencies:
+#     - kreston/jquery-library
+
+# Library: owl-carousel
+# -----------------------------------------------------------
+
+owl-carousel-library:
+  version: VERSION
+  css:
+    theme:
+      /libraries/owl.carousel/css/owl.carousel.css: {}
+      /libraries/owl.carousel/css/owl.theme.default.css: {}
+  js:
+     /libraries/owl.carousel/js/owl.carousel.js: {}
+  dependencies:
+    - kreston/jquery-library
+
+# Library: nire-accordion
+# -----------------------------------------------------------
+
+# nire-accordion-library:
+#   version: VERSION
+#   css:
+#     theme:
+#       /libraries/nire_accordion/css/nire_accordion.css: {}
+#   js:
+#      /libraries/nire_accordion/js/nire_accordion.js: {}
+#   dependencies:
+#     - kreston/jquery-library
+
+# Library: Morphist
+# -----------------------------------------------------------
+
+# morphist-library:
+#   version: VERSION
+#   css:
+#     theme:
+#       lib/morphist-v2.1.2/css/morphist.css: {}
+#   js:
+#     lib/morphist-v2.1.2/js/morphist.js: {}
+#   dependencies:
+#     - kreston/jquery-library
+
+# Library: Fontawesome
+# -----------------------------------------------------------
+# fontawesome-library:
+#   version: VERSION
+#   css:
+#     theme:
+#       lib/fontawesome-free-6.5.2-web/css/all.min.css: {}
+
+# INTEGRACION DE LA PLANTILLA
+# Library: Bootstrap
+# -----------------------------------------------------------
+bootstrap-library:
+  version: VERSION
+  css:
+    theme:
+      lib/bootstrap/css/bootstrap.min.css: {}
+      lib/bootstrap/css/bootstrap-icons.css: {}
+  js:
+    lib/bootstrap/js/bootstrap.bundle.min.js: {}
+    dependencies:
+    - kreston/jquery-library
+
+
+hero-styling:
+  version: VERSION
+  css:
+    theme:
+      css/hero.css: {}
+
+product-styling:
+  version: VERSION
+  css:
+    theme:
+      css/product.css: {}
+  js:
+    js/products.js: {}
+  dependencies:
+    - kreston/owl-carousel-library
+
+service-styling:
+  version: VERSION
+  css:
+    theme:
+      css/service.css: {}
+  js:
+    js/services.js: {}
+  dependencies:
+    - kreston/owl-carousel-library
+
+value-styling:
+  version: VERSION
+  css:
+    theme:
+      css/value.css: {}
+  js:
+    js/values.js: {}
+  dependencies:
+    - kreston/owl-carousel-library
+
+network-styling:
+  version: VERSION
+  css:
+    theme:
+      css/network.css: {}
+  dependencies:
+    - kreston/bootstrap-library
+
+philosophy-styling:
+  version: VERSION
+  css:
+    theme:
+      css/philosophy.css: {}
+  dependencies:
+    - kreston/bootstrap-library
+
+promise-styling:
+  version: VERSION
+  css:
+    theme:
+      css/promise.css: {}
+  dependencies:
+    - kreston/bootstrap-library
+
+presence-styling:
+  version: VERSION
+  css:
+    theme:
+      css/presence.css: {}
+  dependencies:
+    - kreston/bootstrap-library
+
+search-results-styling:
+  version: VERSION
+  css:
+    theme:
+      css/search-results.css: {}
+  dependencies:
+    - kreston/bootstrap-library

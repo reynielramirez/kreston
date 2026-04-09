@@ -1,0 +1,37 @@
+#testimonials-block {  
+    background: var(--border);
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border-top: unset;
+}
+
+#testimonials-block .box-item {
+    background-color: #ffffff;
+    flex: 1 0 300px;   
+    padding: 2rem;
+    border-radius: 10px;
+    margin: 10px;
+    box-shadow: 0 0 11px -3px var(--secondary);
+}
+
+#testimonials-block .box-item:hover {  
+    box-shadow: 0 0 8px 1px var(--primary);
+}
+
+#testimonials-block .box-item h4 {
+  color: var(--secondary);
+}
+
+#testimonials-block .box-item h4,
+#testimonials-block .box-item sup,
+#testimonials-block .box-item sub {
+  font-weight: 300;
+}
+
+#testimonials-block .button {
+    font-size: 16px;
+}
+
+#testimonials-block .owl-nav {
+    display: none;
+}

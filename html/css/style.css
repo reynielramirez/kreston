@@ -1,0 +1,100 @@
+:root {
+  /* Colores primarios */
+  --pantone-546: #1d3e4c;
+  --pantone-313: #0085ad;
+  --pantone-545: #b7d9e1;
+  /* Colores secundarios */
+  --pantone-152: #ff8f1c;
+  --pantone-106: #ffd100;
+  --pantone-347: #00b140;
+  --pantone-2725: #5e6baf;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.6;
+  padding-top: 72px; /* Para evitar que el contenido quede detrás del navbar fijo */
+}
+
+.futura-light {
+  font-weight: 300;
+}
+
+.futura-book {
+  font-weight: 400;
+}
+
+.futura-bold {
+  font-weight: 700;
+}
+
+.bg-primary-545 {
+  background-color: var(--pantone-545);
+}
+
+.bg-primary-546 {
+  background-color: var(--pantone-546);
+}
+
+.bg-primary-313 {
+  background-color: var(--pantone-313);
+}
+
+.text-primary-546 {
+  color: var(--pantone-546);
+}
+
+.text-primary-313 {
+  color: var(--pantone-313);
+}
+
+.bg-secondary-152 {
+  background-color: var(--pantone-152);
+}
+
+.bg-secondary-347 {
+  background-color: var(--pantone-347);
+}
+
+.bg-secondary-2725 {
+  background-color: var(--pantone-2725);
+}
+
+.bg-secondary-106 {
+  background-color: var(--pantone-106);
+}
+
+.btn-outline-light {
+  border-width: 2px;
+}
+
+.process-step {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.process-line {
+  height: 3px;
+  width: 80%;
+  top: 40px;
+  left: 10%;
+}
+
+.pledge-icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 20px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.hero {
+  padding: 120px 0;
+}

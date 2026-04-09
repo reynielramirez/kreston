@@ -1,0 +1,42 @@
+<!-- Block: Services -->
+
+{% if data %}
+
+<section class="services-section" id="servicios">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">{{'OUR SERVICES'|t }}</h2>
+      <p class="section-subtitle">{{'Professional solutions tailored to your needs'|t }}</p>
+    </div>
+
+    <div class="row g-4">
+      <div id="services-slider" class="owl-carousel owl-theme owl-loaded owl-drag">
+        {% for item in data %}
+        <div class="item">
+          <div class="service-card">
+            <div class="service-image">
+              {% if item.get('field_image').entity %}
+              <img src="{{ file_url(item.get('field_image').entity.uri.value) }}" alt="{{ item.get('title').value }}"
+                class="service-img">
+              {% endif %}
+            </div>
+            <div class="service-body">
+              <h3 class="service-title">{{ item.get('title').value }}</h3>
+              <p class="service-description">
+                {{ item.get('field_summary').value|length > 120 ? item.get('field_summary').value|slice(0, 120) ~ '...'
+                : item.get('field_summary').value }}
+              </p>
+              {% set link = url('entity.node.canonical', {'node': item.id}) %}
+              <a class="btn service-btn" href="{{ link }}">
+                {{ 'Read more'|t }}
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endif %}

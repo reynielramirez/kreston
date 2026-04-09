@@ -1,0 +1,349 @@
+<?php
+
+use Drupal\Core\Mail\MailMessage;
+use Drupal\Core\Mail\MailFormatHelper;
+
+	function base_structure_theme($existing, $type, $theme, $path) {
+	  return [
+		'logo_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/logo',
+		],
+		'banner_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'slogan' => NULL,
+				'site_name' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/banner',
+		],
+		'socials_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/socials',
+		],
+		'products_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/products',
+		],
+		'services_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/services',
+		],
+		'news_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/news',
+		],
+		'testimonials_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/testimonials',
+		],
+		'partners_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/partners',
+		],
+		'links_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/links',
+		],
+		'contacts_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/contacts',
+		],
+		'subscribe_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/subscribe',
+		],
+		'feedback_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/feedback',
+		],
+		'about_view' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'views/about',
+		],
+		'products_services_view' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'views/products_services',
+		],
+		'products_view' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'views/products',
+		],
+		'services_view' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'views/services',
+		],
+		'news_view' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'views/news',
+		],
+		'faq_view' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'views/faq',
+		],
+		'contact_view' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'views/contact',
+		],
+		'page_403_view' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'views/page_403',
+		],
+		'page_404_view' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'views/page_404',
+		],
+    'values_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/values',
+		],
+    'network_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/network',
+		],
+    'philosophy_block' => [
+		  'variables' => [
+				'titulo' =>'Titulo por defecto',
+				'descripcion' => 'Descripción por defecto',
+				'path' => $path,
+				'data' => NULL,
+				'attached' => NULL
+			],
+		  'template' => 'blocks/philosophy',
+		],
+    'promise_block' => [
+      'variables' => [
+        'titulo' =>'Titulo por defecto',
+        'descripcion' => 'Descripción por defecto',
+        'path' => $path,
+        'data' => NULL,
+        'attached' => NULL
+      ],
+      'template' => 'blocks/promise',
+    ],
+    'presence_block' => [
+      'variables' => [
+        'titulo' =>'Titulo por defecto',
+        'descripcion' => 'Descripción por defecto',
+        'path' => $path,
+        'data' => NULL,
+        'attached' => NULL
+      ],
+      'template' => 'blocks/presence',
+    ],
+	'customers_block' => [
+		'variables' => [
+			'titulo' =>'Titulo por defecto',
+			'descripcion' => 'Descripción por defecto',
+			'path' => $path,
+			'data' => NULL,
+			'attached' => NULL
+		],
+		'template' => 'blocks/customers',
+	],
+	'site_section_block' => [
+		'variables' => [
+			'titulo' =>'Titulo por defecto',
+			'descripcion' => 'Descripción por defecto',
+			'path' => $path,
+			'data' => NULL,
+			'attached' => NULL
+		],
+		'template' => 'blocks/site_section',
+	],
+	'mision_vision_block' => [
+		'variables' => [
+			'titulo' =>'Titulo por defecto',
+			'descripcion' => 'Descripción por defecto',
+			'path' => $path,
+			'data' => NULL,
+			'attached' => NULL
+		],
+		'template' => 'blocks/mision_vision',
+	],
+  ];
+
+	}
+
+	function base_structure_form_alter(&$form, $form_state, $form_id) {
+	if ($form_id === 'contact_message_feedback_form_form') {
+		// Si el campo subject existe pero está desactivado, forzar su valor
+		if (isset($form['subject'])) {
+		$form['subject'][0]['value']['#default_value'] = 'MultiSoft: Feedback Form';
+		} else {
+		// Si el campo no existe (porque está desactivado), agregarlo como campo hidden
+		$form['subject'] = [
+			'#type' => 'hidden',
+			'#value' => 'MultiSoft: Feedback Form',
+		];
+		}
+	}
+
+	if ($form_id === 'contact_message_subscribe_form_form') {
+		// Si el campo subject existe pero está desactivado, forzar su valor
+		if (isset($form['subject'])) {
+		$form['subject'][0]['value']['#default_value'] = 'MultiSoft: Subscribe Form';
+		} else {
+		// Si el campo no existe (porque está desactivado), agregarlo como campo hidden
+		$form['subject'] = [
+			'#type' => 'hidden',
+			'#value' => 'MultiSoft: Subscribe Form',
+		];
+		}
+	}
+	}
+	
+	function base_structure_mail($key, &$message, $params) {
+
+		switch ($key) {
+			case 'feedback_form':
+				$message['subject'] = $params['subject'];
+				$message['body'][] = "Has recibido un nuevo mensaje desde el formulario de contacto:";
+				$message['body'][] = "Nombre: " . $params['name'];
+				$message['body'][] = "Correo: " . $params['email'];
+				$message['body'][] = "Demo: " . $params['demo'];
+				$message['body'][] = "Mensaje: " . $params['message'];
+			break;
+			case 'subscribe_form':
+				$message['subject'] = $params['subject'];
+				$message['body'][] = "!Gracias por subscribirse!";
+				$message['body'][] = "Este correo fue enviado desde una dirección no monitoreada. Por favor, no responda";
+			break;
+		}
+	}

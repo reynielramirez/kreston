@@ -1,0 +1,101 @@
+<!-- View: Products -->
+
+{% if data %}
+
+	<div id='products-view' data-aos="fade-right">
+
+ 		<!-- Banner Section -->
+		<section class="hero-banner position-relative">
+			{% if data.banner %}
+				<div class="banner-background">
+					<img src="{{ file_url(data.banner) }}" alt="{{ 'Banner'|t }}" class="w-100 h-100 object-fit-cover">
+				</div>
+			{% endif %}
+
+			<!-- Overlay for better text readability -->
+			<div class="banner-overlay position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+		</section>
+
+		{% if data.items %}
+		<!-- Products Section -->
+		<section class="products-section py-5">
+			<div class="container">
+				<div class="row">
+					<div class="col-12">
+						<h2 class="section-title text-center mb-5">{{ 'Our Products'|t }}</h2>
+					</div>
+				</div>
+
+				<!-- Products Grid -->
+         {% if data.items %}
+				<div class="products-grid">
+					{% for item in data.items %}
+						<div class="product-card" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+							<div class="product-card-inner">
+								<!-- Product Image -->
+								<div class="product-image">
+									{% if item.get('field_image').entity %}
+										<img src="{{ file_url(item.get('field_image').entity.uri.value) }}"
+											 alt="{{ item.get('title').value }}"
+											 class="product-img">
+									{% endif %}
+
+									<!-- Product Badge -->
+									{% if item.get('field_etiqueta').value %}
+										<div class="product-badge">
+											<span class="badge">{{ item.get('field_etiqueta').value }}</span>
+										</div>
+									{% endif %}
+								</div>
+
+								<!-- Product Content -->
+								<div class="product-content">
+									<h3 class="product-title">{{ item.get('title').value }}</h3>
+
+									{% if item.get('field_summary').value %}
+										<p class="product-summary">{{ item.get('field_summary').value|length > 120 ? item.get('field_summary').value|slice(0, 120) ~ '...' : item.get('field_summary').value }}</p>
+									{% endif %}
+
+									{% if item.get('field_precio').value %}
+										<div class="product-price">
+											<span class="price">{{ item.get('field_precio').value }}</span>
+										</div>
+									{% endif %}
+
+									<!-- Product Actions -->
+									<div class="product-actions">
+										<a href="{{ path('entity.node.canonical', {'node': item.id()}) }}"
+										   class="view-details-btn">
+											{{ 'Read more'|t }}
+                      <i class="bi bi-arrow-right"></i>
+										</a>
+
+										{% if item.get('field_files').entity.uri.value %}
+											<a href="{{ file_url(item.get('field_files').entity.uri.value) }}"
+											   class="view-download-btn"
+											   download>
+                         {{ 'Download'|t }}
+                         <i class="bi bi-download"></i>
+											</a>
+										{% endif %}
+									</div>
+								</div>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+        {% endif %}
+				<!-- Pagination -->
+				{% if pager %}
+					<div class="pagination-wrapper mt-5">
+						<nav aria-label="{{ 'Products pagination'|t }}">
+							{{ pager }}
+						</nav>
+					</div>
+				{% endif %}
+			</div>
+		</section>
+		{% endif %}
+	</div>
+
+{% endif %}

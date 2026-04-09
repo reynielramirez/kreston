@@ -1,0 +1,31 @@
+<!-- Block: Customers -->
+
+{% if data %}
+<section class="py-5" style="background-color: #f8f9fa;">
+  <div class="container">
+    <h2 class="section-title futura-bold">{{ 'Customers'|t }}</h2>
+  </div>
+  <div id='customers-block' class="front-block views-element-container block" data-aos="fade-right">
+
+    <div class="block-content">
+      <div class="field field--name-body field--type-text-with-summary field--label-hidden field-item">
+        <div id="customers-slider" class="services owl-carousel owl-theme owl-loaded owl-drag">
+
+          <!-- customers -->
+          {% for item in data %}
+
+          <div class="customers-item">
+            <img src={{ file_url(item.get('field_image').entity.uri.value) }} alt="Customers">
+            {# <a href="{{ item.get(" field_link").uri }}" target="_blank">
+            </a> #}
+          </div>
+
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  {% endif %}

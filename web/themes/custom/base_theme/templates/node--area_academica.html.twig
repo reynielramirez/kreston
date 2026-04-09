@@ -1,0 +1,67 @@
+<div class="container">
+        
+    <div class="detalle">
+        <div class="column">
+            <h3>{{ label }}</h3>
+            <i class="subtitle fa fa-map-marker"> {{ node.field_entidad.entity.label }}</i>
+            <div class="files">
+                
+                {% for file in node.field_archivos %}
+
+                    <div class="link file">
+                        <i class="fa fa-download"></i>	
+                        <a href="{{ file_url(file.entity.uri.value) }}" download> {{ file.description }} </a>
+                    </div>
+
+                {% endfor %}
+                
+            </div>	
+        </div>
+        <div class="column">
+
+            {% if node.field_imagen.entity.uri.value %}
+                <img src={{ file_url(node.field_imagen.entity.uri.value) }}>
+            {% endif %}
+
+            <p>{{ node.field_descripcion.value|nl2br }}<p>
+        </div> 
+
+        {% if node.field_imagenes.0 %}
+
+            <div class="photos">
+                <h3> {{ 'Photos gallery' }} </h3>
+                <div class="slide owl-carousel owl-theme">
+                
+                    {% for image in node.field_imagenes %}
+                        <img src={{ file_url(image.entity.uri.value) }}>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+        {% endif %}
+
+    </div> 
+
+    {% if node.field_area_persona.value and node.field_direccion.value and node.field_imagen_contacto.value %}
+
+            <div id="location">
+                <div class="info">
+                    <h3> {{ node.field_area_persona.value }} </h3>
+                    <p> {{ node.field_direccion.value }} </p>
+                    
+                    {% if node.field_telefono.value %}
+                        <p> <span> {{ 'PHONE: '|t }} </span>  {{ node.field_telefono.value }}  </p>
+                    {% endif %}
+
+                    {% if node.field_correo.value %}
+                        <p> <span> {{ 'EMAIL: '|t }} </span> {{ node.field_correo.value }} </p>
+                    {% endif %}
+
+                </div>
+                <img src={{ file_url(node.field_imagen_contacto.entity.uri.value) }}>
+            </div>
+            
+        {% endif %}
+
+</div>

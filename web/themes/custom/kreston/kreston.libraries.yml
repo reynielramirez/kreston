@@ -1,0 +1,139 @@
+global-styling:
+  version: VERSION
+  css:
+    theme:
+      css/style.css: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/jquery
+    - core/jquery.once
+    - core/backbone
+    - toolbar/toolbar.menu  # Esta es la clave
+    - toolbar/toolbar  # Agrega también esta
+    - kreston/bootstrap-library
+
+
+# Library: jquery
+# -----------------------------------------------------------
+
+jquery-library:
+  version: VERSION
+  js:
+     /libraries/jquery/js/jquery.min.js: {}
+     /libraries/jquery/js/jquery.mousewheel.min.js: {}
+  dependencies:
+    - core/drupal
+
+# Library: owl-carousel
+# -----------------------------------------------------------
+
+owl-carousel-library:
+  version: VERSION
+  css:
+    theme:
+      /libraries/owl.carousel/css/owl.carousel.css: {}
+      /libraries/owl.carousel/css/owl.theme.default.css: {}
+  js:
+     /libraries/owl.carousel/js/owl.carousel.js: {}
+  dependencies:
+    - kreston/jquery-library
+
+
+# Library: Bootstrap
+# -----------------------------------------------------------
+bootstrap-library:
+  version: VERSION
+  css:
+    theme:
+      lib/bootstrap/css/bootstrap.min.css: {}
+      lib/bootstrap/css/bootstrap-icons.css: {}
+  js:
+    lib/bootstrap/js/bootstrap.bundle.min.js: {}
+  dependencies:
+    - kreston/jquery-library
+
+
+hero-styling:
+  version: VERSION
+  css:
+    theme:
+      css/hero.css: {}
+
+product-styling:
+  version: VERSION
+  css:
+    theme:
+      css/product.css: {}
+  js:
+    js/products.js: {}
+  dependencies:
+    - kreston/owl-carousel-library
+
+service-styling:
+  version: VERSION
+  css:
+    theme:
+      css/service.css: {}
+  js:
+    js/services.js: {}
+  dependencies:
+    - kreston/owl-carousel-library
+
+gallery-modal:
+  version: VERSION
+  js:
+    js/gallery-modal.js: {}
+  dependencies:
+    - kreston/bootstrap-library
+
+
+value-styling:
+  version: VERSION
+  css:
+    theme:
+      css/value.css: {}
+  js:
+    js/values.js: {}
+  dependencies:
+    - kreston/owl-carousel-library
+
+network-styling:
+  version: VERSION
+  css:
+    theme:
+      css/network.css: {}
+  dependencies:
+    - kreston/bootstrap-library
+
+philosophy-styling:
+  version: VERSION
+  css:
+    theme:
+      css/philosophy.css: {}
+  dependencies:
+    - kreston/bootstrap-library
+
+promise-styling:
+  version: VERSION
+  css:
+    theme:
+      css/promise.css: {}
+  dependencies:
+    - kreston/bootstrap-library
+
+presence-styling:
+  version: VERSION
+  css:
+    theme:
+      css/presence.css: {}
+  dependencies:
+    - kreston/bootstrap-library
+
+search-results-styling:
+  version: VERSION
+  css:
+    theme:
+      css/search-results.css: {}
+  dependencies:
+    - kreston/bootstrap-library

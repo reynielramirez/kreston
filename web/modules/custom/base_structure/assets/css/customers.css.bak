@@ -1,0 +1,13 @@
+#customers-block .owl-nav {
+    display: none;
+}
+
+#customers-block .customers-item {
+    padding: 0px 20px 5px 20px;
+}
+
+#customers-block img {
+    max-height: 80px;
+    width: auto;
+    margin: auto;
+}

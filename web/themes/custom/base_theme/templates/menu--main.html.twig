@@ -1,0 +1,92 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a menu.
+ *
+ * Available variables:
+ * - menu_name: The machine name of the menu.
+ * - items: A nested list of menu items. Each menu item contains:
+ *   - attributes: HTML attributes for the menu item.
+ *   - below: The menu item child items.
+ *   - title: The menu link title.
+ *   - url: The menu link url, instance of \Drupal\Core\Url
+ *   - localized_options: Menu link localized options.
+ *
+ * @ingroup templates
+ */
+#}
+ {% if language=="es" %}
+     {% set logo=" logo-es" %}
+     {% set buscar="Buscar" %}
+ {% else %}
+     {% set logo=" logo-en" %}
+     {% set buscar="Search" %}
+ {% endif %}
+{% import _self as menus %}
+
+
+<div class="attr-nav">
+    <ul>
+        <div style="width: 85px;">
+            {#
+            <li class="language">{{drupal_entity ('block', 'bootstraplanguageswitcher', check_access = false)}}</li>
+            #}
+            <li class="search"><a href="#" title="{{ buscar }}"><i class="fa fa-search"></i></a></li>
+        </div>
+    </ul>
+</div>
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+            <i class="fa fa-bars"></i>
+        </button>
+
+        <a class="site-logo {{ logo }}" href="{{ base_path }}{{ language }}"></a>
+    </div>
+
+
+<div class="collapse navbar-collapse" id="navbar-menu">
+    {{ menus.menu_links(items, attributes, 0) }}
+    {% macro menu_links(items, attributes, menu_level) %}
+    {% import _self as menus %}
+    {% if items %}
+    {% if menu_level == 0 %}
+    <ul id="main-menu" {{ attributes.addClass('nav','navbar-nav', 'navbar-right') }} data-in="fadeInDown" data-out="fadeOutUp">
+        {% else %}
+        <ul id="submenu"{{ attributes.addClass('dropdown-menu') }}>
+            {% endif %}
+            {% set count=0 %}
+            {% for item in items %}
+                {%
+                set item_classes = [
+                item.is_expanded? 'expanded',
+                item.is_expanded and menu_level == 0 ? 'dropdown',
+                item.is_expanded and menu_level != 0 ? 'submenu-dropdown',
+                item.in_active_trail ? 'active',
+                ]
+                %}
+                {% if menu_level == 0 and item.is_expanded %}
+                <li id="item-element-{{ count }}"  {{ item.attributes.addClass(item_classes) }}>
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="#"> {{ item.title }} <span class="fa fa-angle-down"></span></a>
+                {% else %}
+                    {% if menu_level != 0 and item.is_expanded %}
+                    <li id="item-element-{{ count }}"  {{ item.attributes.addClass(item_classes) }}>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"> {{ item.title}} <span class="fa fa-angle-right"></span></a>
+                    {% else %}
+                        <li id="item-element-{{ count }}" {{ item.attributes.addClass(item_classes) }}>
+                        {{ link(item.title, item.url) }}
+                    {% endif %}
+                {% endif %}
+                {% if item.below %}
+                    {{ menus.menu_links(item.below, attributes.removeClass('nav','navbar-nav','navbar-right'), menu_level + 1) }}
+                {% endif %}
+                </li>
+              {% set count = count +1 %}
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endmacro %}
+
+    </ul>
+</div>
+
+

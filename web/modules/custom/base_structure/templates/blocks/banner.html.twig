@@ -1,0 +1,54 @@
+<!-- Block: Banner -->
+
+{% if data %}
+
+<div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel">
+
+  <!-- Indicadores -->
+  <div class="carousel-indicators">
+    {% set dataLength = data|length %}
+    {% for i in 0..(dataLength - 1) %}
+    {% if i == 0 %}
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ i}}" class="active"></button>
+    {% else %}
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ i }}"></button>
+    {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="carousel-inner">
+
+    {% for item in data %}
+
+    {% set image_url = file_url(item.get('field_image').entity.uri.value) %}
+    <!-- Verificar si el campo logo tiene valor -->
+    {% set has_logo = data.logo is not empty %}
+    
+
+    <!-- Slide -->
+    <div class="carousel-item active" style="background-image: url('{{ image_url }}');position: relative;" data-bs-interval="5000">
+      {% if has_logo %}
+        <!-- Logo superpuesto -->
+        {% set logo_url = file_url(data.logo) %}
+          <div class="carousel-logo">
+            <img src="{{ logo_url }}" alt="Logo">
+          </div>
+      {% endif %}
+    </div>
+
+    {% endfor %}
+  </div>
+
+  <!-- Controles -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">{{'Previous'|t}}</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">{{'Next'|t}}</span>
+  </button>
+</div>
+
+</div>
+{% endif %}

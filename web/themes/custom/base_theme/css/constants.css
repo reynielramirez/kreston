@@ -1,0 +1,22 @@
+:root {
+    --theme-green-color: #3d8c3b;
+    --theme-blue-color: #0384bd;
+    --theme-text-green-color: #008d39;
+    --theme-text-blue-color: #0158a7;
+    --theme-back-blue-color: #e7eff2;
+    --theme-back-blue-dark-color: #0158a7;
+    --theme-back-green-color: #e7f3e9;
+    --theme-back-green-dark-color: #008d39;
+    --theme-back-gray-color: rgb(237 237 237);
+    --theme-text-color: #333;
+    --theme-text-light-color: #666666;
+
+    --search-img: url(../images/search.png);
+    --statistics-img: url(../images/statistics.png);
+    --footer-lower: url(../images/footer-lower.png);
+    --footer-ballet-point: url(../images/footer-ballet-point.png);
+    --footer-bottom: url(../images/footer-bottom.png);
+
+
+    --test-img: url(../images/test.png);
+}

@@ -1,0 +1,59 @@
+<div class="container">
+        
+    <div class="detalle">
+        <div class="column">
+            <h3>{{ label }}</h3>
+            <h4> 
+                {{ node.field_fecha_inicio.value | date('d') }}
+                {{ 'of' |t }}
+                {{ node.field_fecha_inicio.value | date('F') | t }}
+                {{ 'of' |t }}
+                {{ node.field_fecha_inicio.value | date('Y') }}
+                {{ 'TO' |t }}
+                {{ node.field_fecha_fin.value | date('d') }}
+                {{ 'of' |t }}
+                {{ node.field_fecha_fin.value | date('F') | t }}
+                {{ 'of' |t }}
+                {{ node.field_fecha_fin.value | date('Y') }}
+            </h4>
+            <h5 class="subtitle">{{ node.field_lugar.value }}</h5>
+            <div class="files">
+                
+                {% for file in node.field_archivos %}
+
+                    <div class="link file">
+                        <i class="fa fa-download"></i>	
+                        <a href="{{ file_url(file.entity.uri.value) }}" download> {{ file.description }} </a>
+                    </div>
+
+                {% endfor %}
+                
+            </div>	
+        </div>
+        <div class="column">
+
+            {% if node.field_imagen.entity.uri.value %}
+                <img src={{ file_url(node.field_imagen.entity.uri.value) }}>
+            {% endif %}
+
+            <p>{{ node.field_descripcion.value|nl2br }}<p>
+        </div> 
+
+        {% if node.field_imagenes.0 %}
+
+            <div class="photos">
+                <h3> {{ 'Photos gallery'|t }} </h3>
+                <div class="slide owl-carousel owl-theme">
+                
+                    {% for image in node.field_imagenes %}
+                        <img src={{ file_url(image.entity.uri.value) }}>
+                    {% endfor %}
+
+                </div>
+            </div>
+        
+        {% endif %}
+
+    </div> 
+
+</div>

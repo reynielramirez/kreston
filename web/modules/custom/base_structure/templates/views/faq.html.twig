@@ -1,0 +1,61 @@
+<!-- View: News -->
+
+{% if data %}
+
+<div id='faq-view' data-aos="fade-right">
+
+    <!-- Banner Section -->
+    <section class="hero-banner position-relative">
+        {% if data.banner %}
+        <div class="banner-background">
+            <img src="{{ file_url(data.banner) }}" alt="{{ 'Banner'|t }}" class="w-100 h-100 object-fit-cover">
+        </div>
+        {% endif %}
+
+        <!-- Overlay for better text readability -->
+        <div class="banner-overlay position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+        {% if data.text %}
+			<!-- Banner Content -->
+			<div class="banner-content position-relative z-3">
+				<div class="container">
+					<div class="row justify-content-center align-items-center min-vh-75">
+						<div class="col-lg-8 col-md-10 text-center text-white">
+							<p class="lead mb-0">{{ data.text }}</p>
+						</div>
+					</div>
+				</div>
+			</div>
+      {% endif %}
+    </section>
+
+    <!-- Sección FAQ -->
+    {% if data.items %}
+     <section class="faq-section py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="section-title text-center mb-5">{{ 'FAQ'|t }}</h2>
+            </div>
+        </div>
+
+        <div class='faq-items view-content container'>
+
+            {% for item in data.items %}
+
+            <details>
+                <summary> {{ item.get('title').value }} </summary>
+                <div class="faq-description">
+                    {{ item.get('field_rich_description').value|raw }}
+                </div>
+            </details>
+
+            {% endfor %}
+
+        </div>
+    </div>
+    </section>
+    {% endif %}
+
+</div>
+
+{% endif %}

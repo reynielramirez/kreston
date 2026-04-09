@@ -1,0 +1,125 @@
+logo-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/logo.css: {}
+
+socials-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/socials.css: {}
+
+links-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/links.css: {}
+
+banner-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/banner.css: {}
+  js:
+    assets/js/banner.js: {}
+  dependencies:
+  - core/drupal
+  - kreston/owl-carousel-library
+
+about-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/about.css: {}
+
+testimonials-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/testimonials.css: {}
+  js:
+    assets/js/testimonials.js: {}
+  dependencies:
+    - kreston/owl-carousel-library
+
+partners-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/partners.css: {}
+  js:
+    assets/js/partners.js: {}
+  dependencies:
+  - kreston/owl-carousel-library
+
+products-services-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/products_services.css: {}
+  js:
+    assets/js/products_services.js: {}
+  dependencies:
+  - kreston/owl-carousel-library
+
+news-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/news.css: {}
+  js:
+    assets/js/news.js: {}
+  dependencies:
+  - kreston/owl-carousel-library
+
+faq-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/faq.css: {}
+
+contacts-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/contacts.css: {}
+  js:
+    assets/js/contact-form.js: {}
+  dependencies:
+    - kreston/jquery-library
+
+contact-map-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/contact_map.css: {}
+
+customers-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/customers.css: {}
+  js:
+    assets/js/customers.js: {}
+  dependencies:
+    - kreston/owl-carousel-library
+
+
+error-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/error.css: {}
+
+site-section-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/site-section.css: {}
+
+mision_vision-styling:
+  version: VERSION
+  css:
+    theme:
+      assets/css/mision-vision.css: {}

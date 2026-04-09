@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kreston</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts - Futura no está disponible, usamos alternativa similar -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/product.css" />
+    <link rel="stylesheet" href="css/servicice.css" />
+    <link rel="stylesheet" href="css/about.css" />
+    <link rel="stylesheet" href="css/testimony.css" />
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <!-- Navbar Responsive -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand futura-bold" href="#"
+          ><img src="images/logo.png" alt="logo"
+        /></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pledge">Our Pledge</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#workflow">Workflow</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#create">Create</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+
+          <div class="social-icons-container d-flex">
+            <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div
+      id="heroCarousel"
+      class="carousel slide carousel-fade hero-carousel"
+      data-bs-ride="carousel"
+    >
+      <!-- Indicadores -->
+      <div class="carousel-indicators">
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="0"
+          class="active"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="1"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="2"
+        ></button>
+      </div>
+
+      <!-- Slides con imágenes de fondo personalizadas -->
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div
+          class="carousel-item active"
+          style="background-image: url('images/image1.jpg')"
+          data-bs-interval="5000"
+        >
+          <div class="carousel-caption">
+            <h1 class="hero-title">CLIENT IS THE KING</h1>
+            <p class="hero-subtitle">WE MEAN EVERY WORD OF IT</p>
+            <a href="#pledge" class="btn hero-btn">CONOCE NUESTRO COMPROMISO</a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div
+          class="carousel-item"
+          style="background-image: url('images/image2.jpg')"
+          data-bs-interval="5000"
+        >
+          <div class="carousel-caption">
+            <h1 class="hero-title">SOLUCIONES PERSONALIZADAS</h1>
+            <p class="hero-subtitle">
+              Diseñadas específicamente para tus necesidades
+            </p>
+            <a href="#services" class="btn hero-btn">VER SERVICIOS</a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div
+          class="carousel-item"
+          style="background-image: url('images/image3.jpg')"
+          data-bs-interval="5000"
+        >
+          <div class="carousel-caption">
+            <h1 class="hero-title">RESULTADOS GARANTIZADOS</h1>
+            <p class="hero-subtitle">
+              Nuestro éxito se mide por tu satisfacción
+            </p>
+            <a href="#contact" class="btn hero-btn">CONTÁCTANOS</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles -->
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#heroCarousel"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#heroCarousel"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>
+    <!-- end hero -->
+
+    <!-- Sección de Productos -->
+    <section class="products-section" id="productos">
+      <div class="container">
+        <h2 class="section-title">Nuestros Productos</h2>
+
+        <div class="row">
+          <!-- Producto 1 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="product-card">
+              <span class="product-badge">Nuevo</span>
+              <img
+                src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                class="product-img"
+                alt="Producto 1"
+              />
+              <div class="product-body">
+                <h3 class="product-title">Solución Empresarial</h3>
+                <p class="product-description">
+                  Paquete completo para optimizar los procesos de tu empresa con
+                  tecnología de punta.
+                </p>
+                <div class="product-price">$299/mes</div>
+                <button class="btn product-btn">Más Información</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Producto 2 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="product-card">
+              <img
+                src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                class="product-img"
+                alt="Producto 2"
+              />
+              <div class="product-body">
+                <h3 class="product-title">Software Personalizado</h3>
+                <p class="product-description">
+                  Desarrollo a medida para satisfacer las necesidades
+                  específicas de tu negocio.
+                </p>
+                <div class="product-price">Desde $1,499</div>
+                <button class="btn product-btn">Cotizar Ahora</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Producto 3 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="product-card">
+              <span class="product-badge">Popular</span>
+              <img
+                src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                class="product-img"
+                alt="Producto 3"
+              />
+              <div class="product-body">
+                <h3 class="product-title">Consultoría Premium</h3>
+                <p class="product-description">
+                  Asesoramiento experto para llevar tu empresa al siguiente
+                  nivel.
+                </p>
+                <div class="product-price">$199/hora</div>
+                <button class="btn product-btn">Reservar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Producto 4 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="product-card">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                class="product-img"
+                alt="Producto 4"
+              />
+              <div class="product-body">
+                <h3 class="product-title">Capacitación Integral</h3>
+                <p class="product-description">
+                  Programas de entrenamiento para tu equipo en las últimas
+                  tecnologías.
+                </p>
+                <div class="product-price">$899/curso</div>
+                <button class="btn product-btn">Ver Programas</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Producto 5 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="product-card">
+              <img
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                class="product-img"
+                alt="Producto 5"
+              />
+              <div class="product-body">
+                <h3 class="product-title">Soporte Continuo</h3>
+                <p class="product-description">
+                  Asistencia técnica permanente para garantizar el
+                  funcionamiento óptimo.
+                </p>
+                <div class="product-price">$149/mes</div>
+                <button class="btn product-btn">Contratar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Producto 6 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="product-card">
+              <span class="product-badge">Oferta</span>
+              <img
+                src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                class="product-img"
+                alt="Producto 6"
+              />
+              <div class="product-body">
+                <h3 class="product-title">Paquete Completo</h3>
+                <p class="product-description">
+                  Todo lo que necesitas en un solo lugar con un descuento
+                  especial.
+                </p>
+                <div class="product-price">
+                  $2,499 <small class="text-muted"><del>$3,199</del></small>
+                </div>
+                <button class="btn product-btn">Aprovechar Oferta</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end producto -->
+
+
+    <!-- Sección de Servicios - Versión Corregida -->
+    <section class="services-section" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">NUESTROS SERVICIOS</h2>
+                <p class="section-subtitle">Soluciones profesionales diseñadas para tus necesidades</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Servicio 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <i class="bi bi-gear service-icon"></i>
+                        <h3 class="service-title">Consultoría Estratégica</h3>
+                        <p class="service-description">Análisis completo de tu negocio para identificar oportunidades de crecimiento y mejora continua.</p>
+                        <a href="#" class="service-link">
+                            Más información <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Servicio 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <i class="bi bi-code-square service-icon"></i>
+                        <h3 class="service-title">Desarrollo Web</h3>
+                        <p class="service-description">Sitios web y aplicaciones a medida con las últimas tecnologías del mercado.</p>
+                        <a href="#" class="service-link">
+                            Más información <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Servicio 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <i class="bi bi-graph-up service-icon"></i>
+                        <h3 class="service-title">Marketing Digital</h3>
+                        <p class="service-description">Estrategias efectivas para aumentar tu presencia online y captar más clientes.</p>
+                        <a href="#" class="service-link">
+                            Más información <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Servicio 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <i class="bi bi-phone service-icon"></i>
+                        <h3 class="service-title">Aplicaciones Móviles</h3>
+                        <p class="service-description">Desarrollo de apps nativas e híbridas para iOS y Android.</p>
+                        <a href="#" class="service-link">
+                            Más información <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Servicio 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <i class="bi bi-shield-lock service-icon"></i>
+                        <h3 class="service-title">Ciberseguridad</h3>
+                        <p class="service-description">Protección de tus sistemas y datos contra amenazas digitales.</p>
+                        <a href="#" class="service-link">
+                            Más información <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Servicio 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <i class="bi bi-cloud service-icon"></i>
+                        <h3 class="service-title">Cloud Computing</h3>
+                        <p class="service-description">Soluciones en la nube para optimizar tus operaciones empresariales.</p>
+                        <a href="#" class="service-link">
+                            Más información <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end servicios -->
+    <!-- Hero Nosotros -->
+    <section class="about-hero">
+        <div class="container">
+            <h1 class="futura-bold">Kreston. Knowing you.</h1>
+            <p class="tagline futura-light">Nuestra red global</p>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="futura-book">Kreston es la 12ª red global de firmas de contabilidad más grande del mundo, con más de 200 firmas miembro en 125 países. Desde nuestra fundación en 1971, hemos crecido hasta convertirnos en una red cohesionada de más de 25,000 profesionales dedicados que comparten una cultura común de excelencia y colaboración.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filosofía -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="section-title futura-bold">Nuestra filosofía</h2>
+                    <p class="futura-book">En Kreston, combinamos experiencia con empatía mejor que cualquier otra red de servicios profesionales. No solo ofrecemos el mejor asesoramiento financiero a nivel local y global, sino que vamos más allá del rol tradicional del contador para convertirnos en mentores y consejeros de confianza para nuestros clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="py-5" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title text-center futura-bold">Nuestros valores fundamentales</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="fas fa-handshake"></i>
+                        <h3 class="futura-bold">Confianza</h3>
+                        <p class="futura-book">Construimos relaciones duraderas basadas en la integridad</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="fas fa-bolt"></i>
+                        <h3 class="futura-bold">Capacidad de respuesta</h3>
+                        <p class="futura-book">Adaptamos soluciones ágiles a necesidades cambiantes</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <i class="fas fa-award"></i>
+                        <h3 class="futura-bold">Calidad</h3>
+                        <p class="futura-book">Mantenemos los más altos estándares internacionales</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="value-card">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3 class="futura-bold">Integridad</h3>
+                        <p class="futura-book">Operamos con transparencia y ética profesional</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="value-card">
+                        <i class="fas fa-users"></i>
+                        <h3 class="futura-bold">Colaboración</h3>
+                        <p class="futura-book">Trabajamos en equipo dentro de nuestra red global</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promesa -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title futura-bold">Nuestra promesa</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="futura-book">Cada cliente es único, con sus propios desafíos y aspiraciones. En Kreston nos comprometemos a:</p>
+                    
+                    <div class="promise-item">
+                        <div class="promise-icon">
+                            <i class="fas fa-binoculars"></i>
+                        </div>
+                        <div class="promise-text">
+                            <h4 class="futura-bold">Conocer profundamente sus necesidades</h4>
+                            <p class="futura-book">Profesionales y personales, para ofrecer soluciones verdaderamente personalizadas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="promise-item">
+                        <div class="promise-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="promise-text">
+                            <h4 class="futura-bold">Ofrecer asesoramiento personalizado</h4>
+                            <p class="futura-book">Proactivo y adaptado a sus circunstancias específicas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="promise-item">
+                        <div class="promise-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="promise-text">
+                            <h4 class="futura-bold">Conectarle con expertos globales</h4>
+                            <p class="futura-book">Cuando lo necesite, aprovechando nuestra red internacional.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="promise-item">
+                        <div class="promise-icon">
+                            <i class="fas fa-map-signs"></i>
+                        </div>
+                        <div class="promise-text">
+                            <h4 class="futura-bold">Guiarle en cada decisión importante</h4>
+                            <p class="futura-book">Para su futuro empresarial y personal.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <img src="images/image5.jpg" alt="Equipo Kreston" class="img-fluid rounded" style="border: 3px solid var(--pantone-313);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Presencia Local -->
+    <section class="local-section py-5">
+        <div class="container">
+            <h2 class="section-title futura-bold">Nuestra presencia en [país/región]</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="futura-book">[Incluir aquí información específica sobre la firma local, su historia, equipo y especialidades, manteniendo el tono y estilo de la marca Kreston]</p>
+                    <p class="futura-book">Como parte de la red global Kreston, combinamos el conocimiento local con recursos internacionales para ofrecer a nuestros clientes la mejor asesoría financiera y contable.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="images/image6.jpg" alt="Oficina local" class="img-fluid rounded" style="border: 3px solid white;">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Nosotros end Section -->
+
+
+    <!-- Sección de Testimonios con Carrusel -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="testimonial-header">
+                <h2>Testimonios</h2>
+                <p>Descubre lo que nuestros clientes dicen sobre nuestra colaboración</p>
+            </div>
+        </div>
+        
+        <div class="testimonial-carousel-container">
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner testimonial-carousel">
+                    <!-- Testimonio 1 -->
+                    <div class="carousel-item active">
+                        <div class="testimonial-item">
+                            <div class="testimonial-card">
+                                <div class="testimonial-quote">
+                                    <i class="bi bi-quote"></i>
+                                </div>
+                                <div class="testimonial-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="testimonial-text">
+                                    Kreston ha sido fundamental en nuestro crecimiento internacional. Su equipo no solo proporcionó asesoramiento contable excepcional, sino que se convirtió en un socio estratégico que comprende profundamente nuestros desafíos y objetivos comerciales.
+                                </p>
+                                <div class="testimonial-author">
+                                    <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="María Fernández" class="author-avatar">
+                                    <div class="author-info">
+                                        <h4>María Fernández</h4>
+                                        <p>Directora Financiera - Empresa ABC</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonio 2 -->
+                    <div class="carousel-item">
+                        <div class="testimonial-item">
+                            <div class="testimonial-card">
+                                <div class="testimonial-quote">
+                                    <i class="bi bi-quote"></i>
+                                </div>
+                                <div class="testimonial-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </div>
+                                <p class="testimonial-text">
+                                    La capacidad de Kreston para conectar nuestra operación local con expertos internacionales fue invaluable durante nuestra expansión. Su conocimiento profundo del sector y enfoque personalizado marcan la diferencia.
+                                </p>
+                                <div class="testimonial-author">
+                                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos Ramírez" class="author-avatar">
+                                    <div class="author-info">
+                                        <h4>Carlos Ramírez</h4>
+                                        <p>CEO - XYZ Corp</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonio 3 -->
+                    <div class="carousel-item">
+                        <div class="testimonial-item">
+                            <div class="testimonial-card">
+                                <div class="testimonial-quote">
+                                    <i class="bi bi-quote"></i>
+                                </div>
+                                <div class="testimonial-rating">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="testimonial-text">
+                                    Como startup tecnológica, necesitábamos asesoría que fuera más allá de lo tradicional. Kreston superó nuestras expectativas con soluciones innovadoras y un equipo accesible que realmente se preocupa por nuestro éxito a largo plazo.
+                                </p>
+                                <div class="testimonial-author">
+                                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Ana Gómez" class="author-avatar">
+                                    <div class="author-info">
+                                        <h4>Ana Gómez</h4>
+                                        <p>Co-Fundadora - TechStart</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controles del carrusel con Bootstrap Icons -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <span class="testimonial-carousel-control-prev-icon" aria-hidden="true">
+                        <i class="bi bi-chevron-left"></i>
+                    </span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <span class="testimonial-carousel-control-next-icon" aria-hidden="true">
+                        <i class="bi bi-chevron-right"></i>
+                    </span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+            
+            <!-- Indicadores -->
+            <div class="container">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Fin Sección de Testimonios -->
+
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-primary-313 text-white section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <h2 class="futura-bold display-4 mb-4">Let's Talk</h2>
+            <p class="futura-light fs-5 mb-4">
+              Ready to start your project with us? Get in touch today.
+            </p>
+
+            <div class="mb-4">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-envelope me-3 fs-4"></i>
+                <span class="futura-book">info@clientistheking.com</span>
+              </div>
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-phone me-3 fs-4"></i>
+                <span class="futura-book">+1 (555) 123-4567</span>
+              </div>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-geo-alt me-3 fs-4"></i>
+                <span class="futura-book">123 Business Ave, Suite 100</span>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3">
+              <a href="#" class="text-white"
+                ><i class="bi bi-facebook fs-4"></i
+              ></a>
+              <a href="#" class="text-white"
+                ><i class="bi bi-twitter fs-4"></i
+              ></a>
+              <a href="#" class="text-white"
+                ><i class="bi bi-linkedin fs-4"></i
+              ></a>
+              <a href="#" class="text-white"
+                ><i class="bi bi-instagram fs-4"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <form>
+              <div class="mb-3">
+                <input
+                  type="text"
+                  class="form-control futura-book py-3"
+                  placeholder="Your Name"
+                />
+              </div>
+              <div class="mb-3">
+                <input
+                  type="email"
+                  class="form-control futura-book py-3"
+                  placeholder="Your Email"
+                />
+              </div>
+              <div class="mb-3">
+                <input
+                  type="text"
+                  class="form-control futura-book py-3"
+                  placeholder="Subject"
+                />
+              </div>
+              <div class="mb-3">
+                <textarea
+                  class="form-control futura-book py-3"
+                  rows="4"
+                  placeholder="Your Message"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn bg-secondary-152 text-white futura-book px-5 py-3"
+              >
+                SEND MESSAGE
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4 mb-md-0">
+            <h4 class="futura-bold mb-4">Client is the King</h4>
+            <p class="futura-light">
+              We mean every word of it. Your satisfaction is our top priority.
+            </p>
+          </div>
+
+          <div class="col-md-4 mb-4 mb-md-0">
+            <h4 class="futura-bold mb-4">Quick Links</h4>
+            <ul class="list-unstyled futura-book">
+              <li class="mb-2">
+                <a href="#home" class="text-white text-decoration-none">Home</a>
+              </li>
+              <li class="mb-2">
+                <a href="#pledge" class="text-white text-decoration-none"
+                  >Our Pledge</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="#workflow" class="text-white text-decoration-none"
+                  >Workflow</a
+                >
+              </li>
+              <li>
+                <a href="#contact" class="text-white text-decoration-none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-md-4">
+            <h4 class="futura-bold mb-4">Newsletter</h4>
+            <p class="futura-light mb-3">
+              Subscribe to our newsletter for the latest updates.
+            </p>
+            <form class="d-flex">
+              <input
+                type="email"
+                class="form-control futura-book me-2"
+                placeholder="Your Email"
+              />
+              <button
+                type="submit"
+                class="btn bg-secondary-152 text-white futura-book"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <div class="row">
+          <div class="col-md-6 text-center text-md-start">
+            <p class="futura-light mb-0">
+              © 2023 Client is the King. All rights reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <a href="#" class="text-white me-3"
+              ><i class="bi bi-facebook"></i
+            ></a>
+            <a href="#" class="text-white me-3"
+              ><i class="bi bi-twitter"></i
+            ></a>
+            <a href="#" class="text-white me-3"
+              ><i class="bi bi-linkedin"></i
+            ></a>
+            <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="css/bootstrap-icons.css"
+    />
+  </body>
+</html>

@@ -1,0 +1,193 @@
+{#
+/**
+* @file
+* Default theme implementation for displaying a single search result.
+*
+* This template renders a single search result. The list of results is
+* rendered using '#theme' => 'item_list', with suggestions of:
+* - item_list__search_results__(plugin_id)
+* - item_list__search_results
+*
+* Available variables:
+* - url: URL of the result.
+* - title: Title of the result.
+* - snippet: A small preview of the result. Does not apply to user searches.
+* - info: String of all the meta information ready for print. Does not apply
+* to user searches.
+* - plugin_id: The machine-readable name of the plugin being executed,such
+* as "node_search" or "user_search".
+* - title_prefix: Additional output populated by modules, intended to be
+* displayed in front of the main title tag that appears in the template.
+* - title_suffix: Additional output populated by modules, intended to be
+* displayed after the main title tag that appears in the template.
+* - info_split: Contains same data as info, but split into separate parts.
+* - info_split.type: Node type (or item type string supplied by module).
+* - info_split.user: Author of the node linked to users profile. Depends
+* on permission.
+* - info_split.date: Last update of the node. Short formatted.
+* - info_split.comment: Number of comments output as "% comments", %
+* being the count. (Depends on comment.module).
+* @todo The info variable needs to be made drillable and each of these sub
+* items should instead be within info and renamed info.foo, info.bar, etc.
+*
+* Other variables:
+* - title_attributes: HTML attributes for the title.
+* - content_attributes: HTML attributes for the content.
+*
+* Since info_split is keyed, a direct print of the item is possible.
+* This array does not apply to user searches so it is recommended to check
+* for its existence before printing. The default keys of 'type', 'user' and
+* 'date' always exist for node searches. Modules may provide other data.
+* @code
+* {% if (info_split.comment) %}
+* <span class="info-comment">
+  * {{ info_split.comment }}
+  * </span>
+* {% endif %}
+* @endcode
+*
+* To check for all available data within info_split, use the code below.
+* @code
+*
+<pre>
+ *     {{ dump(info_split) }}
+ *   </pre>
+* @endcode
+*
+* @see template_preprocess_search_result()
+*
+* @ingroup themeable
+*/
+#}
+
+{{ title_prefix }}
+
+
+<style>
+  /* Estilos para la tarjeta */
+  .custom-card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    max-width: 850px;
+    margin: 20px;
+    background: white;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-header {
+    position: relative;
+    padding: 20px 20px 0;
+  }
+
+  .card-title {
+    margin: 0;
+    color: var(--pantone-546);
+    font-weight: 700;
+    color: var(--pantone-546);
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: var(--pantone-347);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .card-image-container {
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .custom-card:hover .card-image {
+    transform: scale(1.05);
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .card-meta {
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+    color: var(--pantone-313);
+  }
+
+  .card-description {
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid var(--pantone-545);
+    font-size: 0.8rem;
+    color: #666;
+  }
+
+  .card-author,
+  .card-date {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Iconos de Bootstrap Icons */
+  .bi {
+    font-size: 1rem;
+  }
+</style>
+
+{{ attach_library('kreston/bootstrap-library') }}
+{{ attach_library('kreston/search-results-styling') }}
+
+<div class="custom-card">
+  <div class="card-header">
+    <h3 class="card-title">{{ title }}</h3>
+  </div>
+
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="card-source">
+        <i class="bi bi-link-45deg"></i> {{ title_suffix }}
+      </span>
+    </div>
+    {% if snippet %}
+    <p class="card-description" {{ content_attributes }}>
+      {{ snippet }}
+    </p>
+    {% endif %}
+    <div class="card-footer">
+      {% if info %}<p>{{ info }}</p>
+      {% endif %}
+      <a class="btn search-read-btn" href="{{ url }}">
+        {{ 'Read more'|t }}
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</div>

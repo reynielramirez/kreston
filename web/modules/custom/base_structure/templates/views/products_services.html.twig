@@ -1,0 +1,43 @@
+<!-- View: Products Services -->
+
+{% if data %}
+
+	<div id='products-services-view' data-aos="fade-right">
+
+    <!-- Banner Section -->
+		<section class="hero-banner position-relative">
+			{% if data.banner %}
+				<div class="banner-background">
+					<img src="{{ file_url(data.banner) }}" alt="{{ 'Banner'|t }}" class="w-100 h-100 object-fit-cover">
+				</div>
+			{% endif %}
+
+			<!-- Overlay for better text readability -->
+			<div class="banner-overlay position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+		</section>
+
+		<h2 class="view-title"> {{ 'Products'|t }} </h2>
+
+		<div class='products-items view-content container'>
+
+			<div class="views-view-grid horizontal cols-3 clearfix">
+				<div class="items">
+						</div>
+			</div>
+
+		</div>
+
+		<h2 class="view-title"> {{ 'Services'|t }} </h2>
+
+		<div class='services-items view-content container'>
+
+			<div class="views-view-grid horizontal cols-3 clearfix">
+				<div class="items">
+				</div>
+			</div>
+
+		</div>
+
+	</div>
+
+{% endif %}

@@ -1,0 +1,151 @@
+{% if data %}
+
+<section id="contact" class="bg-primary-313 text-white section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <h2 class="futura-bold display-4 mb-4">{{'Let`s Talk'|t}}</h2>
+        <p class="futura-light fs-5 mb-4">
+          {{'Ready to start your project with us? Get in touch today.'|t}}
+        </p>
+
+        <div class="mb-4">
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-envelope me-3 fs-4"></i>
+            <span class="futura-book">{{ data.email }}</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <i class="bi bi-phone me-3 fs-4"></i>
+            <span class="futura-book">{{ data.phone }}</span>
+          </div>
+          <div class="d-flex align-items-center">
+            <i class="bi bi-geo-alt me-3 fs-4"></i>
+            <span class="futura-book">{{ data.address }}</span>
+          </div>
+        </div>
+
+        <div class="d-flex gap-3">
+          {% if data.facebook %}
+          <a href="{{ data.facebook }}" target="_blank" class="text-white"><i class="bi bi-facebook fs-4"></i></a>
+          {% endif %}
+
+          {% if data.twitter %}
+          <a href="{{ data.twitter }}" target="_blank" class="text-white"><i class="bi bi-twitter fs-4"></i></a>
+          {% endif %}
+
+          {% if data.instagram %}
+          <a href="{{ data.instagram }}" target="_blank" class="text-white"><i class="bi bi-instagram fs-4"></i></a>
+          {% endif %}
+
+          {% if data.linkedin %}
+          <a href="{{ data.linkedin }}" target="_blank" class="text-white"><i class="bi bi-linkedin fs-4"></i></a>
+          {% endif %}
+
+          {% if data.youtube %}
+          <a href="{{ data.youtube }}" target="_blank" class="text-white"><i class="bi bi-youtube fs-4"></i></a>
+          {% endif %}
+
+          {% if data.vimeo %}
+          <a href="{{ data.vimeo }}" target="_blank" class="text-white"><i class="bi bi-vimeo fs-4"></i></a>
+          {% endif %}
+
+          {% if data.telegram %}
+          <a href="{{ data.telegram }}" target="_blank" class="text-white"><i class="bi bi-telegram fs-4"></i></a>
+          {% endif %}
+
+          {% if data.whatsapp %}
+          <a href="{{ data.whatsapp }}" target="_blank" class="text-white"><i class="bi bi-whatsapp fs-4"></i></a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        {{ data.feedback_form }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-dark text-white py-5">
+  <div class="container">
+    <div class="row">
+      <!-- LINKS -->
+      <div class="col-md-8 mb-4 mb-md-0">
+        <h4 class="futura-bold mb-4">{{'Links of interest'|t}}</h4>
+        <ul class="list-unstyled futura-book">
+          {% for link in data.links %}
+          <li class="mb-2">
+            <a href="{{ link.get('field_link').uri }}" class="text-white text-decoration-none" target="_blank">
+              {% if link.get('field_image').entity %}
+								<img src="{{ file_url(link.get('field_image').entity.uri.value) }}" alt="{{ link.get('title').value }}"
+									class="">
+								{% else %}
+									{{ link.get('title').value }}
+								{% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- DAR UN ESPACIO ENTE LAS COLUMNAS -->
+      <div class="col-md-4">
+        <h4 class="futura-bold mb-4">{{'Newsletter'|t}}</h4>
+        <p class="futura-light mb-3">
+          {{'Subscribe to our newsletter for the latest updates.'|t}}
+        </p>
+        {{ data.subscribe_form }}
+      </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <div class="row">
+      <div class="col-md-6 text-center text-md-start">
+        <p class="futura-light mb-0">
+          <!-- TOMAR EL ANNO ACTUAL -->
+          {{'©'}} {{ "now"|date("Y") }} {{'Kreston Vargas Ruiz y Asoc., S.C. Desarrollado por MultiSoft.'|t}}<br>
+          {{ 'Todos los derechos reservados.'|t}}
+        </p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <div class="d-flex gap-3 justify-content-center justify-content-md-end">
+          {% if data.facebook %}
+          <a href="{{ data.facebook }}" target="_blank" class="text-white"><i class="bi bi-facebook fs-4"></i></a>
+          {% endif %}
+
+          {% if data.twitter %}
+          <a href="{{ data.twitter }}" target="_blank" class="text-white"><i class="bi bi-twitter fs-4"></i></a>
+          {% endif %}
+
+          {% if data.instagram %}
+          <a href="{{ data.instagram }}" target="_blank" class="text-white"><i class="bi bi-instagram fs-4"></i></a>
+          {% endif %}
+
+          {% if data.linkedin %}
+          <a href="{{ data.linkedin }}" target="_blank" class="text-white"><i class="bi bi-linkedin fs-4"></i></a>
+          {% endif %}
+
+          {% if data.youtube %}
+          <a href="{{ data.youtube }}" target="_blank" class="text-white"><i class="bi bi-youtube fs-4"></i></a>
+          {% endif %}
+
+          {% if data.vimeo %}
+          <a href="{{ data.vimeo }}" target="_blank" class="text-white"><i class="bi bi-vimeo fs-4"></i></a>
+          {% endif %}
+
+          {% if data.telegram %}
+          <a href="{{ data.telegram }}" target="_blank" class="text-white"><i class="bi bi-telegram fs-4"></i></a>
+          {% endif %}
+
+          {% if data.whatsapp %}
+          <a href="{{ data.whatsapp }}" target="_blank" class="text-white"><i class="bi bi-whatsapp fs-4"></i></a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#top" class="back-to-top" id="backToTop"><i class="bi bi-chevron-up"></i></a>
+</footer>
+
+{% endif %}

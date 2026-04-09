@@ -1,0 +1,15 @@
+{% if data %}
+<section class="py-5">
+  <div class="container">
+      <h2 class="section-title futura-bold">{{ data.promise_title }}</h2>
+      <div class="row">
+          <div class="col-lg-8">
+              <p class="futura-book">{{ data.promise_info }}</p>
+          </div>
+          <div class="col-lg-4">
+              <img src="{{ file_url(data.promise_img) }}" alt="{{ data.promise_title }}" class="img-fluid rounded" style="border: 3px solid var(--pantone-313);">
+          </div>
+      </div>
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,219 @@
+{#
+/**
+* @file
+* Theme override to display a book tree.
+*
+* Returns HTML for a wrapper for a book sub-tree.
+*
+* Available variables:
+* - items: A nested list of book items. Each book item contains:
+* - attributes: HTML attributes for the book item.
+* - below: The book item child items.
+* - title: The book link title.
+* - url: The book link URL, instance of \Drupal\Core\Url.
+* - is_expanded: TRUE if the link has visible children within the current
+* book tree.
+* - is_collapsed: TRUE if the link has children within the current book tree
+* that are not currently visible.
+* - in_active_trail: TRUE if the link is in the active trail.
+*/
+#}
+{% import _self as book_tree %}
+
+{#
+We call a macro which calls itself to render the full tree.
+@see http://twig.sensiolabs.org/doc/tags/macro.html
+#}
+
+<!-- Header Fixed Top -->
+<header class="fixed-top" id="main-header">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{{ path('<front>') }}">
+        {% if site_logo %}
+        <img src="{{ site_logo }}" alt="Kreston Logo" height="60">
+        {% else %}
+        <span class="navbar-brand-text">Kreston</span>
+        {% endif %}
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <!-- 🔍 Buscador ahora al principio (visible solo en mobile) -->
+        <div class="d-lg-none w-100 mb-3">
+          <form action="{{ path('search.view_node_search') }}" method="get" class="search-form">
+            <div class="input-group">
+              <input type="text" name="keys" class="form-control" placeholder="Buscar..." aria-label="Buscar">
+              <button class="btn btn-primary" type="submit">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+
+
+
+        {{ book_tree.book_links(items, attributes, 0) }}
+        {% macro book_links(items, attributes, menu_level) %}
+        {% import _self as book_tree %}
+        {% if items %}
+        {% if menu_level == 0 %}
+        <ul{{ attributes.addClass('navbar-nav me-auto mb-2 mb-lg-0') }}>
+          {% else %}
+          <ul class="dropdown-menu">
+            {% endif %}
+            {% for item in items %}
+            {% if item.below %}
+            <li{{ item.attributes.addClass('nav-item dropdown') }}>
+              <a class="nav-link dropdown-toggle" href="{{ item.url }}" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                {{ item.title }}
+              </a>
+              {{ book_tree.book_links(item.below, attributes, menu_level + 1) }}
+              </li>
+              {% else %}
+              <li{{ item.attributes.addClass('nav-item') }}>
+                <a class="nav-link{{ item.in_active_trail ? ' active' : '' }}" href="{{ item.url }}">{{ item.title
+                  }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+          </ul>
+          {% endif %}
+          {% endmacro %}
+
+          <div class="d-flex align-items-center">
+            <!-- Botón de búsqueda -->
+            <button class="btn btn-link text-primary me-2 d-none d-lg-block" type="button" id="searchToggle" data-bs-toggle="collapse"
+              data-bs-target="#searchForm" aria-expanded="false" aria-controls="searchForm">
+              <i class="bi bi-search"></i>
+            </button>
+
+            <!-- Formulario de búsqueda -->
+            <div class="collapse position-absolute top-100 start-0 w-100 bg-white shadow-lg" id="searchForm"
+              style="z-index: 1050;">
+              <div class="container py-4">
+                <div class="row justify-content-center">
+                  <div class="col-12 col-md-8 col-lg-6">
+                    <form action="{{ path('search.view_node_search') }}" method="get" class="search-form">
+                      <div class="input-group">
+                        <input type="text" name="keys" class="form-control form-control-lg"
+                          placeholder="{{ 'Buscar en el sitio...'|t }}" aria-label="{{ 'Buscar'|t }}">
+                        <button class="btn btn-primary btn-lg" type="submit">
+                          <i class="bi bi-search"></i>
+                          {{ 'Buscar'|t }}
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- <div class="dropdown me-3">
+              <button class="btn btn-link text-primary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="bi bi-globe"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Español</a></li>
+                <li><a class="dropdown-item" href="#">English</a></li>
+              </ul>
+            </div> -->
+          </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  #searchForm {
+    border-top: 1px solid #dee2e6;
+  }
+
+  .search-form .form-control {
+    border-radius: 50px 0 0 50px;
+    border: 2px solid #dee2e6;
+    border-right: none;
+  }
+
+  .search-form .btn {
+    border-radius: 0 50px 50px 0;
+    border: 2px solid var(--pantone-313);
+    background-color: var(--pantone-313);
+    color: white;
+    transition: all 0.3s ease;
+  }
+
+  .search-form .btn:hover {
+    background-color: var(--pantone-546);
+    border-color: var(--pantone-546);
+  }
+
+  .search-form .form-control:focus {
+    border-color: var(--pantone-313);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  }
+
+  /* Animación del icono de búsqueda */
+  #searchToggle i {
+    transition: transform 0.3s ease-in-out;
+  }
+
+  #searchToggle i.bi-x-lg {
+    transform: rotate(180deg);
+  }
+
+  .navbar-brand-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+  }
+
+  @media (max-width: 768px) {
+    #searchForm {
+      position: fixed !important;
+      top: 100% !important;
+      left: 0 !important;
+      width: 100% !important;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const searchToggle = document.getElementById('searchToggle');
+    const searchForm = document.getElementById('searchForm');
+    const searchIcon = searchToggle.querySelector('i');
+
+    // Cambiar icono cuando se abre el formulario
+    searchForm.addEventListener('shown.bs.collapse', function () {
+      searchIcon.classList.remove('bi-search');
+      searchIcon.classList.add('bi-x-lg');
+      const searchInput = searchForm.querySelector('input[name="keys"]');
+      if (searchInput) {
+        searchInput.focus();
+      }
+    });
+
+    // Cambiar icono cuando se cierra el formulario
+    searchForm.addEventListener('hidden.bs.collapse', function () {
+      searchIcon.classList.remove('bi-x-lg');
+      searchIcon.classList.add('bi-search');
+    });
+
+    // Cerrar formulario al hacer clic fuera de él
+    document.addEventListener('click', function (event) {
+      // Solo cerrar si el formulario está abierto y se hace clic fuera
+      if (searchForm.classList.contains('show') &&
+        !searchForm.contains(event.target) &&
+        !searchToggle.contains(event.target)) {
+        const bsCollapse = new bootstrap.Collapse(searchForm);
+        bsCollapse.hide();
+      }
+    });
+  });
+</script>

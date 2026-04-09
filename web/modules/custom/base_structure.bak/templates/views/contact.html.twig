@@ -1,0 +1,140 @@
+<!-- View: Contact -->
+
+{% if data %}
+
+	<div id='contact-view' data-aos="fade-right">
+
+    <!-- Banner Section -->
+		<section class="hero-banner position-relative">
+			{% if data.banner %}
+				<div class="banner-background">
+					<img src="{{ file_url(data.banner) }}" alt="{{ 'Banner'|t }}" class="w-100 h-100 object-fit-cover">
+				</div>
+			{% endif %}
+
+			<!-- Overlay for better text readability -->
+			<div class="banner-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+		</section>
+		<div class="container mt-5">
+			<div class="row">
+				<div class="col-12">
+					<h2 class="section-title text-center mb-5">{{ 'Contact Us'|t }}</h2>
+				</div>
+			</div>
+		</div>
+	{% if data.addressMap %}
+		<!-- Mapa con overlay -->
+		<div class="container my-4">
+			<div class="map-container shadow-sm">
+				<!-- Mapa -->
+				<iframe id="map" src="{{ data.addressMap }}"
+						frameborder="0" allowfullscreen="" loading="lazy"></iframe>
+
+				<!-- Overlay con información de contacto -->
+				<div class="overlay-card d-none d-md-block">
+					<div class="m-4">
+						<h3>{{ 'Contact Us'|t }}</h3>
+						<div class="d-flex align-items-center mb-3">
+							<i class="bi bi-envelope me-3 fs-4"></i>
+							<span class="futura-book">{{ data.email }}</span>
+						</div>
+						<div class="d-flex align-items-center mb-3">
+							<i class="bi bi-phone me-3 fs-4"></i>
+							<span class="futura-book">{{ data.phone }}</span>
+						</div>
+						<div class="d-flex align-items-center">
+							<i class="bi bi-geo-alt me-3 fs-4"></i>
+							<span class="futura-book">{{ data.address }}</span>
+						</div>
+					</div>
+					<div class="m-4 d-flex gap-2">
+						{% if data.facebook %}
+						<a href="{{ data.facebook }}" target="_blank" class="text-white"><i class="bi bi-facebook fs-4"></i></a>
+						{% endif %}
+
+						{% if data.twitter %}
+						<a href="{{ data.twitter }}" target="_blank" class="text-white"><i class="bi bi-twitter fs-4"></i></a>
+						{% endif %}
+
+						{% if data.instagram %}
+						<a href="{{ data.instagram }}" target="_blank" class="text-white"><i class="bi bi-instagram fs-4"></i></a>
+						{% endif %}
+
+						{% if data.linkedin %}
+						<a href="{{ data.linkedin }}" target="_blank" class="text-white"><i class="bi bi-linkedin fs-4"></i></a>
+						{% endif %}
+
+						{% if data.youtube %}
+						<a href="{{ data.youtube }}" target="_blank" class="text-white"><i class="bi bi-youtube fs-4"></i></a>
+						{% endif %}
+
+						{% if data.vimeo %}
+						<a href="{{ data.vimeo }}" target="_blank" class="text-white"><i class="bi bi-vimeo fs-4"></i></a>
+						{% endif %}
+
+						{% if data.telegram %}
+						<a href="{{ data.telegram }}" target="_blank" class="text-white"><i class="bi bi-telegram fs-4"></i></a>
+						{% endif %}
+
+						{% if data.whatsapp %}
+						<a href="{{ data.whatsapp }}" target="_blank" class="text-white"><i class="bi bi-whatsapp fs-4"></i></a>
+						{% endif %}
+						</div>
+				</div>
+			</div>
+			<!-- Información adicional (visible solo en móviles) -->
+			<div class="d-md-none mt-4">
+				<div class="m-4">
+					<h3>{{ 'Contact Us'|t }}</h3>
+					<div class="d-flex align-items-center mb-3">
+						<i class="bi bi-envelope me-3 fs-4"></i>
+						<span class="futura-book">{{ data.email }}</span>
+					</div>
+					<div class="d-flex align-items-center mb-3">
+						<i class="bi bi-phone me-3 fs-4"></i>
+						<span class="futura-book">{{ data.phone }}</span>
+					</div>
+					<div class="d-flex align-items-center">
+						<i class="bi bi-geo-alt me-3 fs-4"></i>
+						<span class="futura-book">{{ data.address }}</span>
+					</div>
+				</div>
+				<div class="m-4 d-flex gap-2">
+					{% if data.facebook %}
+					<a href="{{ data.facebook }}" target="_blank" class="text-black"><i class="bi bi-facebook fs-4"></i></a>
+					{% endif %}
+
+					{% if data.twitter %}
+					<a href="{{ data.twitter }}" target="_blank" class="text-black"><i class="bi bi-twitter fs-4"></i></a>
+					{% endif %}
+
+					{% if data.instagram %}
+					<a href="{{ data.instagram }}" target="_blank" class="text-black"><i class="bi bi-instagram fs-4"></i></a>
+					{% endif %}
+
+					{% if data.linkedin %}
+					<a href="{{ data.linkedin }}" target="_blank" class="text-black"><i class="bi bi-linkedin fs-4"></i></a>
+					{% endif %}
+
+					{% if data.youtube %}
+					<a href="{{ data.youtube }}" target="_blank" class="text-black"><i class="bi bi-youtube fs-4"></i></a>
+					{% endif %}
+
+					{% if data.vimeo %}
+					<a href="{{ data.vimeo }}" target="_blank" class="text-black"><i class="bi bi-vimeo fs-4"></i></a>
+					{% endif %}
+
+					{% if data.telegram %}
+					<a href="{{ data.telegram }}" target="_blank" class="text-black"><i class="bi bi-telegram fs-4"></i></a>
+					{% endif %}
+
+					{% if data.whatsapp %}
+					<a href="{{ data.whatsapp }}" target="_blank" class="text-black"><i class="bi bi-whatsapp fs-4"></i></a>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	{% endif %}
+	</div>
+
+{% endif %}

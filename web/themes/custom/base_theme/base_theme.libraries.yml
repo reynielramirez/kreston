@@ -1,0 +1,35 @@
+global-styling:
+  version: VERSION
+  css:
+    theme:
+      css/constants.css: {}
+      css/animate.min.css: {}
+      css/bootstrap.css: {}
+      css/bootstrap-material-design.css: {}
+      css/ripples.css: {}
+      css/owl.carousel.css: {}
+      css/owl.theme.default.css: {}
+      css/tabs-box.css: {}
+      css/main.css: {}
+      css/responsive.css: {}
+      css/ihover.css: {}
+      css/header.css: {}
+      css/footer.css: {}
+      lib/fontawesome-free-6.5.2-web/css/all.min.css: {}
+  js:
+    js/bootstrap.js: {}
+    js/owl.carousel.js: {}
+    js/material.js: {}
+    js/ripples.js: {}
+    js/html5shiv.js: {}
+    js/main.js: {}
+    js/respond.min.js: {}
+    js/wow.min.js: {}
+    js/jquery.mousewheel.min.js: {}
+    js/jquery.csbuttons.js: {}
+  dependencies:
+     - core/jquery
+     - core/drupal.ajax
+     - core/drupal
+     - core/drupalSettings
+     - core/jquery.once

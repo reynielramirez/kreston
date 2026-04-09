@@ -1,0 +1,195 @@
+@import './constants.css';
+
+footer {
+    display: flex !important;
+    flex-direction: column;
+}
+
+#footer-upper,
+#footer-lower,
+#footer-lower .footer-lower-content {
+    display: flex;
+    min-height: 380px;
+    width: 100%;
+}
+
+#footer-upper,
+#footer-lower {
+    display: flex;
+} 
+
+#footer-upper-left {
+    background: #ddd;
+}
+
+#footer-upper-right {
+    background: #40993e;
+}
+
+#footer-upper section,
+#footer-lower section {
+    width: 50%;
+} 
+
+#footer-lower,
+#faculties-footer {
+    background-image: var(--footer-lower);
+    background-size: cover;
+}
+
+#footer-lower .footer-lower-sections,
+#faculties-footer .faculties-footer-sections {
+    display: flex;
+    flex-direction: column;
+    opacity: 0.84;
+    background-color: #115696;
+    width: 100%;
+}
+
+#footer-lower .footer-lower-right .field__label,
+#footer-lower .footer-lower-right label {
+    display: none;
+}
+
+#footer-lower .footer-lower-right h2 {
+    padding: 50px 0  15px 0 !important; 
+    font-size: 26px;
+    font-weight: 600;
+    color: white;
+}
+
+#footer-lower .footer-lower-right .contact-form {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+#footer-lower .footer-lower-right .field--type-string,
+#footer-lower .footer-lower-right .field--type-email {
+    width: 40%;
+    margin-right: 25px;
+}
+
+#footer-lower .footer-lower-right .field--name-message {
+    width: calc(80% + 25px);
+}
+
+#footer-lower .footer-lower-right .form-actions {
+    width: 80%;
+}
+
+#footer-lower .footer-lower-right input,
+#footer-lower .footer-lower-right textarea {
+    width: 100%;
+    height: 50px;
+    border: 1px solid white;
+    color: white;
+    background: none;
+    padding: 10px;
+}
+
+#footer-lower .footer-lower-right input::placeholder,
+#footer-lower .footer-lower-right textarea::placeholder { 
+    color: white !important;
+}
+
+
+#footer-lower .footer-lower-right input:hover,
+#footer-lower .footer-lower-right textarea:hover {
+    background: var(--theme-text-blue-color);
+}
+
+#footer-lower .footer-lower-right input {
+    height: 50px;
+}
+
+#footer-lower .footer-lower-right textarea {
+    min-height: 200px;
+}
+
+#footer-lower .footer-lower-right .form-actions input {
+    width: 173px;
+    height: 40px;
+    background: var(--theme-text-blue-color);
+}
+
+.footer-ballet-point {
+    background-image: var(--footer-ballet-point);
+    height: 50px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+#footer-bottom {
+    background-image: var(--footer-bottom);
+    background-position: center;
+    background-repeat-y: no-repeat;
+    height: 55px;
+}
+
+.region-visitor ul {
+    list-style: none;
+    margin: 0 !important;
+}
+
+.region-visitor li {
+    margin: 0 !important;
+}
+
+div.footer-copyright-section p {
+    margin: 0 0 0px;
+}
+
+@media (max-width: 960px) {
+
+    #footer-upper, #footer-lower .footer-lower-content {
+        flex-direction: column;
+    }
+
+    #footer-upper section,
+    #footer-lower section {
+        width: 100%;
+    } 
+
+    #footer-lower .footer-lower-right .block-block-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #footer-lower .footer-lower-right .contact-form {
+        justify-content: center;
+        margin-left: 30px;
+        margin-right: 30px;
+        max-width: 600px;
+    }
+
+    #footer-lower .footer-lower-right .field--type-string,
+    #footer-lower .footer-lower-right .field--type-email, 
+    #footer-lower .footer-lower-right .field--name-message,
+    #footer-lower .footer-lower-right .form-actions {
+        width: 100%;
+        margin-right: 0;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

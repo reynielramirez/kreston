@@ -1,0 +1,88 @@
+{#
+/**
+* @file
+* Theme override for an item list of search results with Bootstrap styling.
+*
+* Available variables:
+* - items: A list of items. Each item contains:
+* - attributes: HTML attributes to be applied to each list item.
+* - value: The content of the list element.
+* - title: The title of the list.
+* - list_type: The tag for list element ("ul" or "ol").
+* - attributes: HTML attributes to be applied to the list.
+* - empty: A message to display when there are no items.
+* - context: An list of contextual data associated with the list.
+*
+* @see template_preprocess_item_list()
+*/
+#}
+
+{%
+set classes = [
+'search-results',
+'row',
+'g-4',
+context.plugin ~ '-results',
+]
+%}
+
+{% set attributes = attributes.addClass(classes) %}
+
+{{ attach_library('kreston/bootstrap-library') }}
+{{ attach_library('kreston/search-results-styling') }}
+
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <form action="{{ path('search.view_node_search') }}" method="get" class="search-form">
+        <div class="input-group">
+          <input type="text" name="keys" class="form-control form-control-lg"
+            placeholder="{{ 'Buscar en el sitio...'|t }}" aria-label="{{ 'Buscar'|t }}">
+          <button class="btn btn-primary btn-lg" type="submit">
+            <i class="bi bi-search"></i>
+            {{ 'Buscar'|t }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="search-results-container container">
+  {% if items %}<h3>{{ 'Search result'|t }}</h3>{% endif %}
+  {% if title %}
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="search-results-title h3 text-primary mb-3">
+        <i class="bi bi-search"></i> {{ title }}
+      </h2>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if items %}
+  <div{{ attributes.addClass('search-results-list') }}>
+    {% for item in items %}
+    <div class="col-12 col-lg-6">
+      <!-- Cada resultado individual se renderiza aquí -->
+      <div class="mb-3">
+        <!-- Contenido del resultado -->
+        <div class="search-result-content flex-grow-1">
+          {{ item.value }}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="row">
+  <div class="col-12">
+    <div class="alert alert-info text-center" role="alert">
+      <i class="bi bi-info-circle fs-1 text-muted mb-3 d-block"></i>
+      <h4 class="alert-heading">{{ 'No se encontraron resultados'|t }}</h4>
+      <p class="mb-0">{{ 'Tu búsqueda no produjo ningún resultado. Intenta con términos diferentes.'|t }}</p>
+    </div>
+  </div>
+</div>
+{% endif %}
+</div>
