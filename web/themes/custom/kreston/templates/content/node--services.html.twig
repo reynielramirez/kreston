@@ -36,6 +36,15 @@
         </div>
       </div>
     </div>
+
+    <div class="separator"></div>
+      <div style="text-align: center; margin-top: 20px;">
+        <a href="#contact" class="btn-cotiza">
+          {{'Cotiza ahora'}}
+          <i class="bi bi-arrow-down"></i>
+        </a>
+      </div>
+
     <!-- Galería Grid Responsive -->
     {% if node.field_gallery is defined and node.field_gallery|length > 0 %}
     <div class="row mt-5">
@@ -77,3 +86,4 @@
   </div>
 </section>
 {{ attach_library('kreston/gallery-modal') }}
+{{ attach_library('kreston/service-styling') }}
