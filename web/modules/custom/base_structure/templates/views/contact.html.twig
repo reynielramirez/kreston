@@ -38,8 +38,9 @@
 		<!-- Mapa con overlay -->
 		<div class="container my-4">
 			<div class="map-container shadow-sm">
-				<div class="overlay-card overlay-card-left d-none d-md-block">
-					<div class="m-2 align-items-center">
+				<div class="overlay-card d-none d-md-block">
+                    <h3 class="mt-4" style="margin-left: 15px;">Puntos de referencias</h3>
+					<div class="m-2">
 					{% if data.reference_one_img %}
 						<img src="{{ file_url(data.reference_one_img) }}" alt="" class="">
 					{% endif %}
