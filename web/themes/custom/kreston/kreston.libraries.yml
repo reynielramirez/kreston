@@ -3,6 +3,8 @@ global-styling:
   css:
     theme:
       css/style.css: {}
+  js:
+    js/inject-instagram.js: {}
   dependencies:
     - core/drupal
     - core/drupalSettings
